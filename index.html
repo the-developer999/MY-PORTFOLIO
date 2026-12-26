@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anirban | Full Stack Developer</title>
+  <meta name="description"
+    content="Anirban Das, a full stack developer from India who builds fast, modern websites, web apps and browser games." />
+  <link rel="icon" href="images/profile.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="loader-logo">&lt;AD /&gt;</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <div class="dev-cursor" id="devCursor" aria-hidden="true"><img src="images/dev-cursor.png" alt="" /></div>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="bg-grid"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">&lt;Anirban<span>/</span>&gt;</a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#hire">Why Me</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <a href="#contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <canvas id="particles"></canvas>
+    <div class="hero-content container">
+      <div class="hero-text">
+        <div class="status-pill"><span class="pulse"></span> Available for freelance</div>
+        <p class="hero-greet">Hello, this is</p>
+        <h1 class="glitch" data-text="Anirban">Anirban</h1>
+        <h2>I build as a <span class="typing" id="typing"></span><span class="cursor">|</span></h2>
+        <p class="hero-desc">I turn ideas into fast, beautiful and reliable digital products: tourism websites that
+          bring real bookings, PHP business apps and browser games people love to play.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary magnetic"><i class="fa-solid fa-rocket"></i> View My Work</a>
+          <a href="#contact" class="btn btn-outline magnetic"><i class="fa-solid fa-paper-plane"></i> Let's Talk</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong class="counter" data-target="150">0</strong><span>Projects Built</span></div>
+          <div><strong class="counter" data-target="50">0</strong><span>Live Websites</span></div>
+          <div><strong class="counter" data-target="100">0</strong><span>% Responsive</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <img src="images/profile.jpg" alt="Anirban" class="avatar" />
+          <div class="orbit-badge b1"><i class="devicon-html5-plain colored"></i></div>
+          <div class="orbit-badge b2"><i class="devicon-javascript-plain colored"></i></div>
+          <div class="orbit-badge b3"><i class="devicon-php-plain colored"></i></div>
+          <div class="orbit-badge b4"><i class="devicon-react-original colored"></i></div>
+          <div class="orbit-badge b5"><i class="devicon-mysql-plain colored"></i></div>
+          <div class="float-card fc1"><i class="fa-solid fa-code"></i>
+            <div><strong>Clean Code</strong><span>Readable &amp; scalable</span></div>
+          </div>
+          <div class="float-card fc2"><i class="fa-solid fa-bolt"></i>
+            <div><strong>Fast Delivery</strong><span>On time, every time</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-down"><span class="mouse"><span class="wheel"></span></span></a>
+  </section>
+
+  <!-- TECH MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span><i class="devicon-html5-plain colored"></i> HTML5</span>
+      <span><i class="devicon-css3-plain colored"></i> CSS3</span>
+      <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+      <span><i class="devicon-typescript-plain colored"></i> TypeScript</span>
+      <span><i class="devicon-react-original colored"></i> React</span>
+      <span><i class="devicon-nodejs-plain colored"></i> Node.js</span>
+      <span><i class="devicon-php-plain colored"></i> PHP</span>
+      <span><i class="devicon-mysql-plain colored"></i> MySQL</span>
+      <span><i class="devicon-java-plain colored"></i> Java</span>
+      <span><i class="devicon-tailwindcss-original colored"></i> Tailwind</span>
+      <span><i class="devicon-git-plain colored"></i> Git</span>
+      <span><i class="devicon-figma-plain colored"></i> Figma</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 · About Me</span>
+        <h2 class="section-title">The developer behind <span>the code</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-img reveal">
+          <div class="img-frame tilt">
+            <img src="images/profile.jpg" alt="Anirban" />
+            <div class="exp-badge"><strong>2+</strong><span>Years of<br />Coding</span></div>
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <h3>Full stack developer who loves building things that work beautifully.</h3>
+          <p>I'm <strong>Anirban</strong>, a full stack developer from India. I cover the whole journey of a
+            product: designing the interface, writing the frontend, building the backend in PHP and JavaScript,
+            connecting databases and putting it live on the internet.</p>
+          <p>My work ranges from <strong>tourism websites that bring in real customers</strong>, to custom PHP business
+            apps for clients, to interactive browser games and animated live wallpapers.</p>
+          <p>Clients pick me because I'm <strong>creative, quick to learn and genuinely care about the result</strong>.
+            I pay attention to every detail, keep my promises on deadlines and keep improving a project until it feels
+            just right.</p>
+          <ul class="about-list">
+            <li><i class="fa-solid fa-circle-check"></i> Pixel-perfect, responsive design</li>
+            <li><i class="fa-solid fa-circle-check"></i> SEO-friendly, fast-loading pages</li>
+            <li><i class="fa-solid fa-circle-check"></i> Secure backend &amp; databases</li>
+            <li><i class="fa-solid fa-circle-check"></i> Clear communication with clients</li>
+          </ul>
+          <div class="about-btns">
+            <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-handshake"></i> Work With Me</a>
+            <a href="#" class="btn btn-ghost"><i class="fa-solid fa-download"></i> Download CV</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <div class="highlight reveal"><i class="fa-solid fa-lightbulb"></i>
+          <h4>Creative Thinker</h4>
+          <p>I bring fresh ideas and unique designs, not copy-paste templates.</p>
+        </div>
+        <div class="highlight reveal"><i class="fa-solid fa-gauge-high"></i>
+          <h4>Fast Learner</h4>
+          <p>I pick up new tools quickly and use the right technology for every job.</p>
+        </div>
+        <div class="highlight reveal"><i class="fa-solid fa-user-shield"></i>
+          <h4>Reliable &amp; Honest</h4>
+          <p>Clear updates, honest timelines and no hidden surprises.</p>
+        </div>
+        <div class="highlight reveal"><i class="fa-solid fa-heart"></i>
+          <h4>Passionate</h4>
+          <p>I love what I build, and that energy shows in the final product.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section alt" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">02 · Services</span>
+        <h2 class="section-title">What I can <span>do for you</span></h2>
+      </div>
+      <div class="services-grid">
+        <a href="service.html?s=website-development" class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Website Development</h3>
+          <p>Modern, responsive business and tourism websites that look great on every device and turn visitors into
+            customers.</p>
+          <span class="service-more">Learn more <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="service.html?s=backend-php-apps" class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-server"></i></div>
+          <h3>Backend &amp; PHP Apps</h3>
+          <p>Custom web applications with secure logins, admin panels, forms and MySQL databases, built for your
+            workflow.</p>
+          <span class="service-more">Learn more <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="service.html?s=ui-ux-design" class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+          <h3>UI / UX Design</h3>
+          <p>Clean, attractive interfaces with smooth animations and an easy user journey from first click to booking.
+          </p>
+          <span class="service-more">Learn more <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="service.html?s=browser-games" class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-gamepad"></i></div>
+          <h3>Browser Games</h3>
+          <p>Interactive HTML5 games and animated experiences that run right in the browser, with no install needed.</p>
+          <span class="service-more">Learn more <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="service.html?s=seo-performance" class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <h3>SEO &amp; Performance</h3>
+          <p>Optimised page speed, meta tags and structure so your site ranks better on Google and loads instantly.</p>
+          <span class="service-more">Learn more <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="service.html?s=hosting-deployment" class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <h3>Hosting &amp; Deployment</h3>
+          <p>Domain setup, hosting, SSL and going live, plus ongoing updates and maintenance after launch.</p>
+          <span class="service-more">Learn more <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">03 · Tech Stack</span>
+        <h2 class="section-title">Tools I <span>work with</span></h2>
+      </div>
+      <div class="skills-layout">
+        <div class="skill-bars reveal">
+          <div class="skill">
+            <p>HTML / CSS <span>95%</span></p>
+            <div class="bar">
+              <div class="fill" data-width="95"></div>
+            </div>
+          </div>
+          <div class="skill">
+            <p>JavaScript <span>90%</span></p>
+            <div class="bar">
+              <div class="fill" data-width="90"></div>
+            </div>
+          </div>
+          <div class="skill">
+            <p>PHP &amp; MySQL <span>85%</span></p>
+            <div class="bar">
+              <div class="fill" data-width="85"></div>
+            </div>
+          </div>
+          <div class="skill">
+            <p>React / TypeScript <span>80%</span></p>
+            <div class="bar">
+              <div class="fill" data-width="80"></div>
+            </div>
+          </div>
+          <div class="skill">
+            <p>Java <span>70%</span></p>
+            <div class="bar">
+              <div class="fill" data-width="70"></div>
+            </div>
+          </div>
+          <div class="skill">
+            <p>UI / UX Design <span>88%</span></p>
+            <div class="bar">
+              <div class="fill" data-width="88"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-grid reveal">
+          <div class="tech"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+          <div class="tech"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+          <div class="tech"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+          <div class="tech"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span></div>
+          <div class="tech"><i class="devicon-react-original colored"></i><span>React</span></div>
+          <div class="tech"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div>
+          <div class="tech"><i class="devicon-php-plain colored"></i><span>PHP</span></div>
+          <div class="tech"><i class="devicon-mysql-plain colored"></i><span>MySQL</span></div>
+          <div class="tech"><i class="devicon-java-plain colored"></i><span>Java</span></div>
+          <div class="tech"><i class="devicon-tailwindcss-original colored"></i><span>Tailwind</span></div>
+          <div class="tech"><i class="devicon-git-plain colored"></i><span>Git</span></div>
+          <div class="tech"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section alt" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">04 · Portfolio</span>
+        <h2 class="section-title">Selected <span>work</span></h2>
+      </div>
+
+      <!-- Featured -->
+      <div class="featured-project reveal">
+        <a href="https://sundarbanriverview.com" target="_blank" class="browser tilt">
+          <div class="browser-bar"><span></span><span></span><span></span>
+            <p>sundarbanriverview.com</p>
+          </div>
+          <img src="images/sundarban-riverview.jpg" alt="Sundarban Riverview website" />
+        </a>
+        <div class="featured-info">
+          <span class="live-badge"><span class="pulse"></span> LIVE CLIENT WEBSITE</span>
+          <h3>Sundarban Riverview</h3>
+          <p>Production tourism website for Sundarban tour packages from Kolkata. It features tiger safari journeys,
+            village stays, a trip planner and WhatsApp booking. It is live and serves real travellers.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> Cinematic hero with booking calls-to-action</li>
+            <li><i class="fa-solid fa-check"></i> Tour packages, FAQs &amp; journey pages</li>
+            <li><i class="fa-solid fa-check"></i> SEO-optimised, mobile-first layout</li>
+          </ul>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SEO</span></div>
+          <a href="https://sundarbanriverview.com" target="_blank" class="btn btn-primary"><i
+              class="fa-solid fa-globe"></i> Visit Website</a>
+        </div>
+      </div>
+
+      <div class="filters reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Websites</button>
+        <button class="filter-btn" data-filter="app">Web Apps</button>
+        <button class="filter-btn" data-filter="game">Games &amp; Creative</button>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card reveal" data-category="web">
+          <div class="project-img">
+            <img src="images/sundarban-dark-trails.jpg" alt="Sundarban Dark Trails" loading="lazy" />
+            <div class="overlay"><a href="https://the-developer999.github.io/SUNDARBAN-DARK-TRAILS/" target="_blank"
+                class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="cat">Tourism Website</span>
+            <h3>Sundarban Dark Trails</h3>
+            <p>Wildlife tourism site with tour packages, price calculator, watchtower guide and safari availability
+              search.</p>
+            <div class="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="web">
+          <div class="project-img">
+            <img src="images/kashmir-karishma.jpg" alt="Kashmir Karishma" loading="lazy" />
+            <div class="overlay"><a href="#contact" class="btn btn-primary btn-sm"><i class="fa-solid fa-comments"></i>
+                Build Similar</a></div>
+          </div>
+          <div class="project-info">
+            <span class="cat">Travel Website</span>
+            <h3>Kashmir Karishma</h3>
+            <p>Elegant travel website showcasing Kashmir's lakes, mountains and tour experiences.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="app">
+          <div class="project-img">
+            <img src="images/telegram-clone.jpg" alt="Telegram Clone" loading="lazy" />
+            <div class="overlay"><a href="https://the-developer999.github.io/TELEGRAMM-CLONE/" target="_blank"
+                class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="cat">Web App</span>
+            <h3>Telegram Clone</h3>
+            <p>Messaging app interface with chats, channels, stories, contact info panel and dark mode.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="app">
+          <div class="project-img">
+            <img src="images/student-app.jpg" alt="Student App" loading="lazy" />
+            <div class="overlay"><a href="#contact" class="btn btn-primary btn-sm"><i class="fa-solid fa-comments"></i>
+                Build Similar</a></div>
+          </div>
+          <div class="project-info">
+            <span class="cat">Web App</span>
+            <h3>Student App</h3>
+            <p>Student-focused web application with a clean dashboard-style, responsive interface.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="app">
+          <div class="project-img">
+            <img src="images/php-app-akash.jpg" alt="PHP App for Akash" loading="lazy" />
+            <div class="overlay"><a href="#contact" class="btn btn-primary btn-sm"><i class="fa-solid fa-comments"></i>
+                Build Similar</a></div>
+          </div>
+          <div class="project-info">
+            <span class="cat">Client PHP App</span>
+            <h3>PHP Business App · Akash</h3>
+            <p>Custom server-side application with dynamic pages, form handling and MySQL database.</p>
+            <div class="tags"><span>PHP</span><span>MySQL</span><span>HTML</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="app">
+          <div class="project-img">
+            <img src="images/php-app-biswajit.jpg" alt="PHP App for Biswajit" loading="lazy" />
+            <div class="overlay"><a href="#contact" class="btn btn-primary btn-sm"><i class="fa-solid fa-comments"></i>
+                Build Similar</a></div>
+          </div>
+          <div class="project-info">
+            <span class="cat">Client PHP App</span>
+            <h3>PHP Admin App · Biswajit</h3>
+            <p>Business web application with an admin dashboard, records management and backend logic.</p>
+            <div class="tags"><span>PHP</span><span>MySQL</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="game">
+          <div class="project-img">
+            <img src="images/temple-run.jpg" alt="Cyberpunk Escape runner game" loading="lazy" />
+            <div class="overlay"><a href="https://the-developer999.github.io/TEMPLE-RUN-GAME/" target="_blank"
+                class="btn btn-primary btn-sm"><i class="fa-solid fa-gamepad"></i> Play Now</a></div>
+          </div>
+          <div class="project-info">
+            <span class="cat">Browser Game</span>
+            <h3>Cyberpunk Escape Runner</h3>
+            <p>Temple Run-style endless runner: outrun a glowing grizzly, wield a plasma katana and dodge obstacles.</p>
+            <div class="tags"><span>JavaScript</span><span>Canvas</span><span>Game Dev</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="game">
+          <div class="project-img">
+            <img src="images/hunting-demons.jpg" alt="Neon Drifter hunting game" loading="lazy" />
+            <div class="overlay"><a href="https://the-developer999.github.io/HUNTING-DEMON-S-/" target="_blank"
+                class="btn btn-primary btn-sm"><i class="fa-solid fa-gamepad"></i> Play Now</a></div>
+          </div>
+          <div class="project-info">
+            <span class="cat">Browser Game</span>
+            <h3>Neon Drifter · Hunting Demons</h3>
+            <p>Neon arena survival shooter with movement, aim-and-shoot controls and an ultimate nova power.</p>
+            <div class="tags"><span>JavaScript</span><span>Canvas</span><span>Game Dev</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="game">
+          <div class="project-img">
+            <img src="images/hacker-wallpaper.jpg" alt="Hacker live wallpaper" loading="lazy" />
+            <div class="overlay"><a href="https://the-developer999.github.io/HACKER--WALLPAPER/" target="_blank"
+                class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="cat">Creative Coding</span>
+            <h3>Devilish Hacker Wallpaper</h3>
+            <p>Animated hacker-themed live wallpaper with glowing effects, built with pure web technologies.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">05 · How I Work</span>
+        <h2 class="section-title">From idea to <span>launch</span></h2>
+      </div>
+      <div class="process-grid">
+        <div class="step reveal"><span class="step-no">01</span><i class="fa-solid fa-comments"></i>
+          <h3>Discuss</h3>
+          <p>We talk about your goals, audience and features to plan the right solution.</p>
+        </div>
+        <div class="step reveal"><span class="step-no">02</span><i class="fa-solid fa-pen-nib"></i>
+          <h3>Design</h3>
+          <p>I create a clean, modern layout and get your feedback before coding.</p>
+        </div>
+        <div class="step reveal"><span class="step-no">03</span><i class="fa-solid fa-code"></i>
+          <h3>Develop</h3>
+          <p>I build the frontend and backend with clean, fast and secure code.</p>
+        </div>
+        <div class="step reveal"><span class="step-no">04</span><i class="fa-solid fa-rocket"></i>
+          <h3>Launch</h3>
+          <p>Testing, hosting, domain setup and going live, plus support afterwards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="section alt" id="hire">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">06 · Why Hire Me</span>
+        <h2 class="section-title">What you get when <span>you hire me</span></h2>
+        <p class="section-sub">You don't just get code. You get a partner who cares about your business growing online.
+          Click any card to read more.</p>
+      </div>
+      <div class="hire-layout">
+        <div class="benefits">
+          <a href="why.html?b=responsive-design" class="benefit reveal"><i class="fa-solid fa-mobile-screen-button"></i>
+            <div>
+              <h4>Fully Responsive Design</h4>
+              <p>Your site looks perfect on phones, tablets, laptops and big screens.</p><span class="benefit-more">Read
+                more <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="why.html?b=premium-design" class="benefit reveal"><i class="fa-solid fa-gem"></i>
+            <div>
+              <h4>Premium, Unique Look</h4>
+              <p>A custom design that matches your brand and stands out from competitors.</p><span
+                class="benefit-more">Read more <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="why.html?b=fast-speed" class="benefit reveal"><i class="fa-solid fa-bolt"></i>
+            <div>
+              <h4>Lightning-Fast Speed</h4>
+              <p>Optimised images and clean code so pages load in seconds.</p><span class="benefit-more">Read more <i
+                  class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="why.html?b=seo-ready" class="benefit reveal"><i class="fa-brands fa-google"></i>
+            <div>
+              <h4>SEO-Ready Setup</h4>
+              <p>Proper titles, meta tags and structure to help you rank on Google.</p><span class="benefit-more">Read
+                more <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="why.html?b=whatsapp-enquiry" class="benefit reveal"><i class="fa-brands fa-whatsapp"></i>
+            <div>
+              <h4>Enquiry &amp; WhatsApp Integration</h4>
+              <p>Contact forms and WhatsApp buttons so customers reach you instantly.</p><span class="benefit-more">Read
+                more <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="why.html?b=secure-reliable" class="benefit reveal"><i class="fa-solid fa-lock"></i>
+            <div>
+              <h4>Secure &amp; Reliable</h4>
+              <p>Safe forms, secure backend and SSL setup for peace of mind.</p><span class="benefit-more">Read more <i
+                  class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="why.html?b=free-revisions" class="benefit reveal"><i class="fa-solid fa-rotate"></i>
+            <div>
+              <h4>Free Revisions</h4>
+              <p>We refine the design together until you're 100% happy with it.</p><span class="benefit-more">Read more
+                <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="why.html?b=post-launch-support" class="benefit reveal"><i class="fa-solid fa-headset"></i>
+            <div>
+              <h4>Support After Launch</h4>
+              <p>Help with updates, fixes and new features after your site goes live.</p><span class="benefit-more">Read
+                more <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="package reveal">
+          <span class="package-tag">Every project includes</span>
+          <h3>The Complete Package</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Custom UI/UX design</li>
+            <li><i class="fa-solid fa-check"></i> Frontend + backend development</li>
+            <li><i class="fa-solid fa-check"></i> Mobile-first responsive layout</li>
+            <li><i class="fa-solid fa-check"></i> Domain, hosting &amp; SSL setup</li>
+            <li><i class="fa-solid fa-check"></i> Basic SEO &amp; Google indexing</li>
+            <li><i class="fa-solid fa-check"></i> Contact form &amp; WhatsApp chat</li>
+            <li><i class="fa-solid fa-check"></i> Source code handover</li>
+            <li><i class="fa-solid fa-check"></i> Post-launch support</li>
+          </ul>
+          <div class="guarantee"><i class="fa-solid fa-medal"></i><span>On-time delivery &amp; satisfaction
+              focused</span></div>
+          <a href="#contact" class="btn btn-primary btn-block magnetic"><i class="fa-solid fa-paper-plane"></i> Get a
+            Free Quote</a>
+          <a href="why.html?b=complete-package" class="package-more">See everything in the package →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">07 · Testimonials</span>
+        <h2 class="section-title">What clients <span>say</span></h2>
+      </div>
+      <div class="slider reveal">
+        <div class="slides" id="slides">
+          <div class="slide"><i class="fa-solid fa-quote-left quote"></i>
+            <p>"Anirban built our Sundarban tourism website exactly how we imagined it. It looks premium and we now get
+              enquiries directly from the site."</p>
+            <div class="stars">★★★★★</div>
+            <h4>Akash</h4><span>Sundarban Riverview</span>
+          </div>
+          <div class="slide"><i class="fa-solid fa-quote-left quote"></i>
+            <p>"He delivered our PHP application on time and explained everything clearly. Very professional and easy to
+              work with."</p>
+            <div class="stars">★★★★★</div>
+            <h4>Biswajit</h4><span>Business Owner</span>
+          </div>
+          <div class="slide"><i class="fa-solid fa-quote-left quote"></i>
+            <p>"Creative, fast and detail-oriented. The animations and design quality are on another level."</p>
+            <div class="stars">★★★★★</div>
+            <h4>Happy Client</h4><span>Web Project</span>
+          </div>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta reveal">
+    <div class="container cta-box">
+      <h2>Have a project in mind?</h2>
+      <p>Let's build a website or app that makes your business stand out.</p>
+      <a href="#contact" class="btn btn-light magnetic"><i class="fa-solid fa-bolt"></i> Start a Project</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">08 · Contact</span>
+        <h2 class="section-title">Let's work <span>together</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Got an idea? Let's make it real.</h3>
+          <p>Tell me about your project and I'll get back to you within 24 hours with ideas and a quote.</p>
+          <a class="info-item" href="mailto:you@example.com"><i class="fa-solid fa-envelope"></i>
+            <div><small>Email</small><span>you@example.com</span></div>
+          </a>
+          <a class="info-item" href="https://wa.me/910000000000" target="_blank"><i class="fa-brands fa-whatsapp"></i>
+            <div><small>WhatsApp</small><span>+91 00000 00000</span></div>
+          </a>
+          <div class="info-item"><i class="fa-solid fa-location-dot"></i>
+            <div><small>Location</small><span>West Bengal, India</span></div>
+          </div>
+          <div class="socials">
+            <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://instagram.com/" target="_blank" aria-label="Instagram"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="https://x.com/" target="_blank" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><input type="text" id="name" placeholder=" " /><label for="name">Your
+                Name</label><small></small></div>
+            <div class="form-group"><input type="email" id="email" placeholder=" " /><label for="email">Your
+                Email</label><small></small></div>
+          </div>
+          <div class="form-group">
+            <select id="service">
+              <option value="">What do you need?</option>
+              <option>Website Development</option>
+              <option>Backend &amp; PHP App</option>
+              <option>UI / UX Design</option>
+              <option>Browser Game</option>
+              <option>SEO &amp; Performance</option>
+              <option>Hosting &amp; Deployment</option>
+              <option>Something else</option>
+            </select><small></small>
+          </div>
+          <div class="form-group"><textarea id="message" rows="5" placeholder=" "></textarea><label for="message">Tell
+              me about your project</label><small></small></div>
+          <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Send
+            Message</button>
+          <p class="form-success" id="formSuccess"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo">&lt;Anirban<span>/</span>&gt;</a>
+      <p>© <span id="year"></span> Anirban Das · Crafted with <i class="fa-solid fa-heart"></i> using HTML, CSS &amp;
+        JavaScript</p>
+      <a href="#home" class="footer-top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
