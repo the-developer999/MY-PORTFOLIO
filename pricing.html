@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website Pricing & Cost Calculator | Anirban</title>
+    <meta name="description"
+        content="Clear website development plans and an instant cost calculator in INR or USD. Choose pages, add-ons and delivery speed to estimate your project." />
+    <meta name="theme-color" content="#07090f" />
+    <link rel="canonical" href="https://code-with-anirban.in/pricing.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Code with Anirban" />
+    <meta property="og:url" content="https://code-with-anirban.in/pricing.html" />
+    <meta property="og:title" content="Website Pricing & Cost Calculator | Anirban" />
+    <meta property="og:description" content="Plans and an instant cost calculator for your website project." />
+    <meta property="og:image" content="https://code-with-anirban.in/images/profile.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Favicons (all files live in /images) -->
+    <link rel="icon" href="images/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#07090f" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="preloader" id="preloader">
+        <div class="loader-logo">&lt;AD /&gt;</div>
+        <div class="loader-bar"><span></span></div>
+    </div>
+
+    <div class="dev-cursor" id="devCursor" aria-hidden="true"><img src="images/dev-cursor.png" alt="" /></div>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="bg-grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo nav-logo" aria-label="Anirban, home">
+            <svg class="nl-mark" viewBox="0 0 240 240" aria-hidden="true">
+                <defs>
+                    <linearGradient id="nlGrad" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="220" y2="230">
+                        <stop offset="0%" stop-color="#a78bfa" />
+                        <stop offset="40%" stop-color="#7c5cff" />
+                        <stop offset="70%" stop-color="#5b8cff" />
+                        <stop offset="100%" stop-color="#22d3ee" />
+                        <animate attributeName="x1" values="20;220;20" dur="8s" repeatCount="indefinite" />
+                        <animate attributeName="x2" values="220;20;220" dur="8s" repeatCount="indefinite" />
+                    </linearGradient>
+                    <radialGradient id="nlGlass" cx="35%" cy="25%" r="85%">
+                        <stop offset="0%" stop-color="#3a2a8f" />
+                        <stop offset="55%" stop-color="#160f3a" />
+                        <stop offset="100%" stop-color="#0a1626" />
+                    </radialGradient>
+                </defs>
+                <polygon class="nl-hex" points="120,12 212,65 212,175 120,228 28,175 28,65" fill="url(#nlGlass)"
+                    stroke="url(#nlGrad)" stroke-width="13" stroke-linejoin="round" />
+                <path d="M58 166 L92 76 L126 166 M73 136 H111" fill="none" stroke="url(#nlGrad)" stroke-width="19"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M156 78 V162 H163 C194 162 202 142 202 120 C202 98 194 78 163 78 Z" fill="none"
+                    stroke="url(#nlGrad)" stroke-width="19" stroke-linejoin="round" />
+                <path class="nl-slash" d="M133 172 L147 68" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" />
+            </svg>
+            <!-- <span class="nl-text">
+                <strong><em>ANIRBAN</em></strong>
+                <small>The-Creative Dev<i>_</i></small>
+            </span> -->
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="pricing.html" class="active">Pricing</a></li>
+                <li><a href="work.html">Work</a></li>
+                <li><a href="index.html#hire">Why Me</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i
+                    class="fa-solid fa-moon"></i></button>
+            <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- PRICING HERO -->
+        <section class="svc-hero pr-hero" id="pricing">
+            <canvas id="particles"></canvas>
+            <div class="container pr-hero-inner reveal">
+                <div class="breadcrumb"><a href="index.html">Home</a><i
+                        class="fa-solid fa-chevron-right"></i><span>Pricing</span></div>
+                <h1>Plans &amp; <span>Cost Calculator</span></h1>
+                <p class="pr-intro">Every project gets a custom quote. Compare what is included in each plan, then
+                    estimate your budget below in seconds.</p>
+
+                <div class="pr-currency" role="group" aria-label="Currency">
+                    <span class="pr-currency-glider" aria-hidden="true"></span>
+                    <button type="button" class="active" data-currency="INR">₹ INR</button>
+                    <button type="button" data-currency="USD">$ USD</button>
+                </div>
+
+                <div class="pr-trust">
+                    <span><i class="fa-solid fa-file-invoice"></i> No hidden costs</span>
+                    <span><i class="fa-solid fa-code-branch"></i> Full source code</span>
+                    <span><i class="fa-solid fa-headset"></i> Support after launch</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLANS -->
+        <section class="section pr-plans-wrap">
+            <div class="container pr-plans">
+                <article class="pr-plan reveal">
+                    <div class="pr-plan-top">
+                        <span class="pr-plan-icon"><i class="fa-solid fa-seedling"></i></span>
+                        <span class="pr-plan-time"><i class="fa-regular fa-clock"></i> 1–2 weeks</span>
+                    </div>
+                    <h3>Starter Website</h3>
+                    <p class="pr-plan-for">For homestays, shops and personal brands</p>
+                    <div class="pr-plan-price"><small>from</small><strong
+                            data-plan-price="starter">₹8,000</strong><em>+</em></div>
+                    <ul class="pr-plan-list">
+                        <li><i class="fa-solid fa-check"></i> Up to 5 pages</li>
+                        <li><i class="fa-solid fa-check"></i> Mobile-first responsive design</li>
+                        <li><i class="fa-solid fa-check"></i> Contact form &amp; WhatsApp button</li>
+                        <li><i class="fa-solid fa-check"></i> Basic SEO setup</li>
+                    </ul>
+                    <a class="btn btn-outline btn-block" href="contact.html?service=Website+Development">Get a Quote</a>
+                </article>
+
+                <article class="pr-plan pr-plan-pop reveal">
+                    <span class="pr-plan-badge"><i class="fa-solid fa-star"></i> Most Popular</span>
+                    <div class="pr-plan-top">
+                        <span class="pr-plan-icon"><i class="fa-solid fa-briefcase"></i></span>
+                        <span class="pr-plan-time"><i class="fa-regular fa-clock"></i> 2–4 weeks</span>
+                    </div>
+                    <h3>Business Website</h3>
+                    <p class="pr-plan-for">For tour operators, clinics and agencies</p>
+                    <div class="pr-plan-price"><small>from</small><strong
+                            data-plan-price="business">₹18,000</strong><em>+</em></div>
+                    <ul class="pr-plan-list">
+                        <li><i class="fa-solid fa-check"></i> Custom premium design</li>
+                        <li><i class="fa-solid fa-check"></i> Packages, gallery &amp; booking forms</li>
+                        <li><i class="fa-solid fa-check"></i> Speed &amp; SEO optimisation</li>
+                        <li><i class="fa-solid fa-check"></i> Domain, hosting &amp; SSL setup</li>
+                    </ul>
+                    <a class="btn btn-primary btn-block" href="contact.html?service=Website+Development">Get a Quote</a>
+                </article>
+
+                <article class="pr-plan reveal">
+                    <div class="pr-plan-top">
+                        <span class="pr-plan-icon"><i class="fa-solid fa-cubes"></i></span>
+                        <span class="pr-plan-time"><i class="fa-regular fa-clock"></i> 4–8 weeks</span>
+                    </div>
+                    <h3>Custom Web App</h3>
+                    <p class="pr-plan-for">For dashboards, portals and SaaS ideas</p>
+                    <div class="pr-plan-price"><small>from</small><strong
+                            data-plan-price="webapp">₹35,000</strong><em>+</em></div>
+                    <ul class="pr-plan-list">
+                        <li><i class="fa-solid fa-check"></i> Logins &amp; admin panel</li>
+                        <li><i class="fa-solid fa-check"></i> Database &amp; API integration</li>
+                        <li><i class="fa-solid fa-check"></i> Live data, charts &amp; calculators</li>
+                        <li><i class="fa-solid fa-check"></i> Source code handover</li>
+                    </ul>
+                    <a class="btn btn-outline btn-block" href="contact.html?service=Custom+Web+App">Get a Quote</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- PLAN & DELIVERY DETAILS (click-to-open cards) -->
+        <section class="section pd-wrap" id="plan-details">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Know Exactly What You Get</span>
+                    <h2 class="section-title">Plans &amp; Delivery <span>Explained</span></h2>
+                    <p class="section-sub">Tap any card to see what's included, who it's for, how long it takes and how
+                        the work is done.</p>
+                </div>
+
+                <h3 class="pd-group-title reveal"><i class="fa-solid fa-layer-group"></i> Project plans</h3>
+                <div class="pd-grid">
+                    <button type="button" class="pd-card reveal" data-pd-open="pd-starter">
+                        <span class="pd-icon"><i class="fa-solid fa-seedling"></i></span>
+                        <span class="pd-tag">from <b data-plan-price="starter">₹8,000</b></span>
+                        <strong>Starter Website</strong>
+                        <span class="pd-short">A fast, clean 1–5 page website that gets a small business online
+                            properly.</span>
+                        <span class="pd-more">See full details <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                    <button type="button" class="pd-card pd-card-pop reveal" data-pd-open="pd-business">
+                        <span class="pd-icon"><i class="fa-solid fa-briefcase"></i></span>
+                        <span class="pd-tag">from <b data-plan-price="business">₹18,000</b></span>
+                        <strong>Business Website</strong>
+                        <span class="pd-short">A custom-designed site with packages, gallery and booking forms that
+                            turns visitors into enquiries.</span>
+                        <span class="pd-more">See full details <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                    <button type="button" class="pd-card reveal" data-pd-open="pd-webapp">
+                        <span class="pd-icon"><i class="fa-solid fa-cubes"></i></span>
+                        <span class="pd-tag">from <b data-plan-price="webapp">₹35,000</b></span>
+                        <strong>Custom Web App</strong>
+                        <span class="pd-short">Logins, dashboards, databases and admin panels built around how your
+                            business works.</span>
+                        <span class="pd-more">See full details <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                </div>
+
+                <h3 class="pd-group-title reveal"><i class="fa-solid fa-gauge-high"></i> Delivery speeds</h3>
+                <div class="pd-grid">
+                    <button type="button" class="pd-card reveal" data-pd-open="pd-standard">
+                        <span class="pd-icon"><i class="fa-solid fa-person-walking"></i></span>
+                        <span class="pd-tag">No extra cost</span>
+                        <strong>Standard</strong>
+                        <span class="pd-short">The normal timeline for your plan, with steady progress and regular
+                            updates.</span>
+                        <span class="pd-more">See full details <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                    <button type="button" class="pd-card reveal" data-pd-open="pd-priority">
+                        <span class="pd-icon"><i class="fa-solid fa-person-running"></i></span>
+                        <span class="pd-tag">+25%</span>
+                        <strong>Priority</strong>
+                        <span class="pd-short">About 25% faster. Your project moves ahead of the normal queue.</span>
+                        <span class="pd-more">See full details <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                    <button type="button" class="pd-card reveal" data-pd-open="pd-express">
+                        <span class="pd-icon"><i class="fa-solid fa-bolt"></i></span>
+                        <span class="pd-tag">+45%</span>
+                        <strong>Express</strong>
+                        <span class="pd-short">About 45% faster. Your project becomes my top priority until
+                            launch.</span>
+                        <span class="pd-more">See full details <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== Pop-ups ===== -->
+            <dialog class="pd-modal" id="pd-starter" aria-labelledby="pd-starter-t">
+                <button type="button" class="pd-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="pd-head">
+                    <span class="pd-icon"><i class="fa-solid fa-seedling"></i></span>
+                    <div><span class="eyebrow">Project plan</span>
+                        <h3 id="pd-starter-t">Starter Website</h3>
+                    </div>
+                </div>
+                <div class="pd-facts">
+                    <div><small>Starts from</small><b data-plan-price="starter">₹8,000</b></div>
+                    <div><small>Timeline</small><b>1–2 weeks</b></div>
+                    <div><small>Pages included</small><b>Up to 5</b></div>
+                </div>
+                <p class="pd-lead">The quickest way to get a professional website. Ideal when people search your name
+                    and you need them to find a clean, trustworthy site that loads fast and makes contacting you easy.
+                </p>
+                <h4>Best for</h4>
+                <div class="pd-chips"><span>Homestays</span><span>Local
+                        shops</span><span>Freelancers</span><span>Personal brands</span><span>Events</span></div>
+                <h4>What's included</h4>
+                <ul class="pd-list">
+                    <li><i class="fa-solid fa-check"></i> Up to 5 pages, for example Home, About, Services, Gallery and
+                        Contact</li>
+                    <li><i class="fa-solid fa-check"></i> Mobile-first design that works on every phone, tablet and
+                        laptop</li>
+                    <li><i class="fa-solid fa-check"></i> Contact form and a one-tap WhatsApp button</li>
+                    <li><i class="fa-solid fa-check"></i> Basic SEO: page titles, descriptions and Google-friendly
+                        structure</li>
+                    <li><i class="fa-solid fa-check"></i> Fast loading with optimised images</li>
+                    <li><i class="fa-solid fa-check"></i> Full source code handed over to you</li>
+                </ul>
+                <h4>How it works</h4>
+                <ol class="pd-steps">
+                    <li><b>Plan</b> We agree on pages, content and style.</li>
+                    <li><b>Design</b> You see the look before it's built.</li>
+                    <li><b>Build</b> I code it and share a preview link.</li>
+                    <li><b>Launch</b> It goes live on your domain.</li>
+                </ol>
+                <p class="pd-note"><i class="fa-solid fa-circle-info"></i> Need more than 5 pages? Extra pages are added
+                    at a fixed price per page in the calculator.</p>
+                <div class="pd-actions">
+                    <button type="button" class="btn btn-primary" data-pd-pick="projectType:starter"><i
+                            class="fa-solid fa-calculator"></i> Use in calculator</button>
+                    <a class="btn btn-outline" href="contact.html?service=Starter+Website">Get a quote</a>
+                </div>
+            </dialog>
+
+            <dialog class="pd-modal" id="pd-business" aria-labelledby="pd-business-t">
+                <button type="button" class="pd-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="pd-head">
+                    <span class="pd-icon"><i class="fa-solid fa-briefcase"></i></span>
+                    <div><span class="eyebrow">Project plan · Most popular</span>
+                        <h3 id="pd-business-t">Business Website</h3>
+                    </div>
+                </div>
+                <div class="pd-facts">
+                    <div><small>Starts from</small><b data-plan-price="business">₹18,000</b></div>
+                    <div><small>Timeline</small><b>2–4 weeks</b></div>
+                    <div><small>Pages included</small><b>Up to 8</b></div>
+                </div>
+                <p class="pd-lead">A fully custom website made to win customers. It's designed around your brand and
+                    shows your packages, photos and reviews clearly, with booking and enquiry forms that bring leads
+                    straight to you.</p>
+                <h4>Best for</h4>
+                <div class="pd-chips"><span>Tour operators</span><span>Clinics</span><span>Agencies</span><span>Hotels
+                        &amp; resorts</span><span>Growing brands</span></div>
+                <h4>What's included</h4>
+                <ul class="pd-list">
+                    <li><i class="fa-solid fa-check"></i> Custom premium design made for your brand, not a template</li>
+                    <li><i class="fa-solid fa-check"></i> Packages or services pages, photo gallery and testimonials
+                    </li>
+                    <li><i class="fa-solid fa-check"></i> Booking and enquiry forms sent to your email or WhatsApp</li>
+                    <li><i class="fa-solid fa-check"></i> Speed and SEO tuning so you show up on Google and load fast
+                    </li>
+                    <li><i class="fa-solid fa-check"></i> Domain, hosting and SSL (padlock) setup</li>
+                    <li><i class="fa-solid fa-check"></i> Smooth animations and a polished feel on every device</li>
+                    <li><i class="fa-solid fa-check"></i> Full source code and a short guide to update your content</li>
+                </ul>
+                <h4>How it works</h4>
+                <ol class="pd-steps">
+                    <li><b>Discover</b> We discuss your goals, customers and competitors.</li>
+                    <li><b>Design</b> I design the key pages and refine them with you.</li>
+                    <li><b>Build</b> Forms, gallery and pages are coded and tested.</li>
+                    <li><b>Launch</b> Domain, SSL and Google setup, then go live.</li>
+                </ol>
+                <p class="pd-note"><i class="fa-solid fa-circle-info"></i> This is the plan most clients choose when the
+                    website has to bring in bookings or enquiries.</p>
+                <div class="pd-actions">
+                    <button type="button" class="btn btn-primary" data-pd-pick="projectType:business"><i
+                            class="fa-solid fa-calculator"></i> Use in calculator</button>
+                    <a class="btn btn-outline" href="contact.html?service=Business+Website">Get a quote</a>
+                </div>
+            </dialog>
+
+            <dialog class="pd-modal" id="pd-webapp" aria-labelledby="pd-webapp-t">
+                <button type="button" class="pd-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="pd-head">
+                    <span class="pd-icon"><i class="fa-solid fa-cubes"></i></span>
+                    <div><span class="eyebrow">Project plan</span>
+                        <h3 id="pd-webapp-t">Custom Web App</h3>
+                    </div>
+                </div>
+                <div class="pd-facts">
+                    <div><small>Starts from</small><b data-plan-price="webapp">₹35,000</b></div>
+                    <div><small>Timeline</small><b>4–8 weeks</b></div>
+                    <div><small>Screens included</small><b>Up to 10</b></div>
+                </div>
+                <p class="pd-lead">Software that runs in the browser and is built around how your business works. Users
+                    can log in, your data lives in a secure database, and you manage everything from your own admin
+                    panel.</p>
+                <h4>Best for</h4>
+                <div class="pd-chips"><span>Dashboards</span><span>Booking systems</span><span>Client
+                        portals</span><span>Internal tools</span><span>SaaS ideas</span></div>
+                <h4>What's included</h4>
+                <ul class="pd-list">
+                    <li><i class="fa-solid fa-check"></i> User sign-up, login and roles (for example admin and customer)
+                    </li>
+                    <li><i class="fa-solid fa-check"></i> Admin panel to add, edit and manage your data</li>
+                    <li><i class="fa-solid fa-check"></i> Database design and secure APIs</li>
+                    <li><i class="fa-solid fa-check"></i> Live data, charts, calculators or payment integration</li>
+                    <li><i class="fa-solid fa-check"></i> Testing on real devices before launch</li>
+                    <li><i class="fa-solid fa-check"></i> Deployment, documentation and full source code handover</li>
+                </ul>
+                <h4>How it works</h4>
+                <ol class="pd-steps">
+                    <li><b>Scope</b> We map users, features and data together.</li>
+                    <li><b>Prototype</b> You click through the screens before coding.</li>
+                    <li><b>Build</b> Weekly progress demos as features are finished.</li>
+                    <li><b>Launch</b> Deploy, hand over and support after go-live.</li>
+                </ol>
+                <p class="pd-note"><i class="fa-solid fa-circle-info"></i> Every web app is different, so the final
+                    price is fixed after we agree on the feature list.</p>
+                <div class="pd-actions">
+                    <button type="button" class="btn btn-primary" data-pd-pick="projectType:webapp"><i
+                            class="fa-solid fa-calculator"></i> Use in calculator</button>
+                    <a class="btn btn-outline" href="contact.html?service=Custom+Web+App">Get a quote</a>
+                </div>
+            </dialog>
+
+            <dialog class="pd-modal" id="pd-standard" aria-labelledby="pd-standard-t">
+                <button type="button" class="pd-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="pd-head">
+                    <span class="pd-icon"><i class="fa-solid fa-person-walking"></i></span>
+                    <div><span class="eyebrow">Delivery speed</span>
+                        <h3 id="pd-standard-t">Standard</h3>
+                    </div>
+                </div>
+                <div class="pd-facts">
+                    <div><small>Extra cost</small><b>None</b></div>
+                    <div><small>Timeline</small><b>Plan's normal time</b></div>
+                    <div><small>Updates</small><b>Weekly</b></div>
+                </div>
+                <p class="pd-lead">The best value. Your project follows the normal timeline for its plan, with steady
+                    progress, time for careful feedback and no rush fee.</p>
+                <h4>Normal timelines</h4>
+                <ul class="pd-list">
+                    <li><i class="fa-solid fa-clock"></i> Starter Website: 1–2 weeks</li>
+                    <li><i class="fa-solid fa-clock"></i> Business Website: 2–4 weeks</li>
+                    <li><i class="fa-solid fa-clock"></i> Custom Web App: 4–8 weeks</li>
+                </ul>
+                <h4>Choose this when</h4>
+                <ul class="pd-list">
+                    <li><i class="fa-solid fa-check"></i> You have no fixed launch date</li>
+                    <li><i class="fa-solid fa-check"></i> You want the lowest price for your plan</li>
+                    <li><i class="fa-solid fa-check"></i> You'd like time to review each step calmly</li>
+                </ul>
+                <div class="pd-actions">
+                    <button type="button" class="btn btn-primary" data-pd-pick="speed:standard"><i
+                            class="fa-solid fa-calculator"></i> Use in calculator</button>
+                </div>
+            </dialog>
+
+            <dialog class="pd-modal" id="pd-priority" aria-labelledby="pd-priority-t">
+                <button type="button" class="pd-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="pd-head">
+                    <span class="pd-icon"><i class="fa-solid fa-person-running"></i></span>
+                    <div><span class="eyebrow">Delivery speed</span>
+                        <h3 id="pd-priority-t">Priority</h3>
+                    </div>
+                </div>
+                <div class="pd-facts">
+                    <div><small>Extra cost</small><b>+25%</b></div>
+                    <div><small>Timeline</small><b>About 25% faster</b></div>
+                    <div><small>Updates</small><b>Every 2–3 days</b></div>
+                </div>
+                <p class="pd-lead">Your project moves ahead of the normal queue and gets more of my working hours each
+                    week, so it finishes noticeably sooner without cutting quality.</p>
+                <h4>What you get</h4>
+                <ul class="pd-list">
+                    <li><i class="fa-solid fa-check"></i> Start sooner, ahead of Standard projects</li>
+                    <li><i class="fa-solid fa-check"></i> Faster replies and quicker revision rounds</li>
+                    <li><i class="fa-solid fa-check"></i> Progress updates every few days</li>
+                </ul>
+                <h4>Choose this when</h4>
+                <ul class="pd-list">
+                    <li><i class="fa-solid fa-check"></i> You have a season, event or launch coming up</li>
+                    <li><i class="fa-solid fa-check"></i> You want it sooner but still have some flexibility</li>
+                </ul>
+                <p class="pd-note"><i class="fa-solid fa-circle-info"></i> The 25% is added to your plan, extra pages
+                    and add-ons. Fast feedback from you helps hit the earlier date.</p>
+                <div class="pd-actions">
+                    <button type="button" class="btn btn-primary" data-pd-pick="speed:priority"><i
+                            class="fa-solid fa-calculator"></i> Use in calculator</button>
+                </div>
+            </dialog>
+
+            <dialog class="pd-modal" id="pd-express" aria-labelledby="pd-express-t">
+                <button type="button" class="pd-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="pd-head">
+                    <span class="pd-icon"><i class="fa-solid fa-bolt"></i></span>
+                    <div><span class="eyebrow">Delivery speed</span>
+                        <h3 id="pd-express-t">Express</h3>
+                    </div>
+                </div>
+                <div class="pd-facts">
+                    <div><small>Extra cost</small><b>+45%</b></div>
+                    <div><small>Timeline</small><b>About 45% faster</b></div>
+                    <div><small>Updates</small><b>Daily</b></div>
+                </div>
+                <p class="pd-lead">Your project becomes my top priority. Work starts right away and gets most of my
+                    working time until it's live. This is for real deadlines.</p>
+                <h4>What you get</h4>
+                <ul class="pd-list">
+                    <li><i class="fa-solid fa-check"></i> Work starts within 24–48 hours of confirmation</li>
+                    <li><i class="fa-solid fa-check"></i> Daily progress updates and a direct WhatsApp line</li>
+                    <li><i class="fa-solid fa-check"></i> Same-day revisions where possible</li>
+                    <li><i class="fa-solid fa-check"></i> The same testing and quality checks as every project</li>
+                </ul>
+                <h4>Choose this when</h4>
+                <ul class="pd-list">
+                    <li><i class="fa-solid fa-check"></i> You have a fixed launch date or campaign</li>
+                    <li><i class="fa-solid fa-check"></i> Your old site is broken or must be replaced urgently</li>
+                </ul>
+                <p class="pd-note"><i class="fa-solid fa-circle-info"></i> Express slots are limited. Please have your
+                    content (text, photos, logo) ready so nothing slows the work down.</p>
+                <div class="pd-actions">
+                    <button type="button" class="btn btn-primary" data-pd-pick="speed:rush"><i
+                            class="fa-solid fa-calculator"></i> Use in calculator</button>
+                </div>
+            </dialog>
+        </section>
+
+        <!-- CALCULATOR -->
+        <section class="section alt" id="calculator">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Interactive Estimate</span>
+                    <h2 class="section-title">Project <span>Calculator</span></h2>
+                    <p class="section-sub">Choose your base plan, pages, features and timeline to see an instant
+                        ballpark estimate.</p>
+                </div>
+
+                <div class="pr-calc">
+                    <div class="pr-steps">
+                        <!-- Step 1 -->
+                        <div class="pr-step reveal">
+                            <div class="pr-step-head"><span class="pr-step-num">01</span>
+                                <h3>Choose project type</h3>
+                            </div>
+                            <div class="pr-tiles">
+                                <label class="pr-tile">
+                                    <input type="radio" name="projectType" value="starter" checked />
+                                    <span class="pr-tile-body"><i class="fa-solid fa-seedling"></i><strong>Starter
+                                            Website</strong><small>Clean 1–5 page site</small></span>
+                                </label>
+                                <label class="pr-tile">
+                                    <input type="radio" name="projectType" value="business" />
+                                    <span class="pr-tile-body"><i class="fa-solid fa-briefcase"></i><strong>Business
+                                            Website</strong><small>Custom design &amp; bookings</small></span>
+                                </label>
+                                <label class="pr-tile">
+                                    <input type="radio" name="projectType" value="webapp" />
+                                    <span class="pr-tile-body"><i class="fa-solid fa-cubes"></i><strong>Custom Web
+                                            App</strong><small>Admin, login &amp; database</small></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="pr-step reveal">
+                            <div class="pr-step-head">
+                                <span class="pr-step-num">02</span>
+                                <h3><label for="calcPages">Total pages / screens</label></h3>
+                                <span class="pr-pill" id="calcPagesVal">5 pages</span>
+                            </div>
+                            <input class="pr-range" type="range" id="calcPages" min="1" max="20" value="5" />
+                            <div class="pr-range-scale">
+                                <span>1</span><span>5</span><span>10</span><span>15</span><span>20</span>
+                            </div>
+                            <p class="pr-hint" id="calcPagesHint"></p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="pr-step reveal">
+                            <div class="pr-step-head"><span class="pr-step-num">03</span>
+                                <h3>Add-on features</h3>
+                            </div>
+                            <div class="pr-addons" id="calcAddons">
+                                <label class="pr-addon"><input type="checkbox" value="seo" /><span
+                                        class="pr-addon-body"><i
+                                            class="fa-solid fa-magnifying-glass-chart"></i><span>SEO &amp; JSON-LD
+                                            Schema</span><em data-addon="seo"></em><b
+                                            class="pr-switch"></b></span></label>
+                                <label class="pr-addon"><input type="checkbox" value="booking" /><span
+                                        class="pr-addon-body"><i class="fa-solid fa-calendar-check"></i><span>Booking /
+                                            Enquiry Form</span><em data-addon="booking"></em><b
+                                            class="pr-switch"></b></span></label>
+                                <label class="pr-addon"><input type="checkbox" value="whatsapp" checked /><span
+                                        class="pr-addon-body"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp &amp;
+                                            Click-to-Call</span><em data-addon="whatsapp"></em><b
+                                            class="pr-switch"></b></span></label>
+                                <label class="pr-addon"><input type="checkbox" value="admin" /><span
+                                        class="pr-addon-body"><i class="fa-solid fa-user-shield"></i><span>Admin Panel
+                                            &amp; Login</span><em data-addon="admin"></em><b
+                                            class="pr-switch"></b></span></label>
+                                <label class="pr-addon"><input type="checkbox" value="hosting" /><span
+                                        class="pr-addon-body"><i class="fa-solid fa-server"></i><span>Domain, Hosting
+                                            &amp; SSL</span><em data-addon="hosting"></em><b
+                                            class="pr-switch"></b></span></label>
+                                <label class="pr-addon"><input type="checkbox" value="speed" /><span
+                                        class="pr-addon-body"><i class="fa-solid fa-gauge-high"></i><span>Speed &amp;
+                                            Image Tuning</span><em data-addon="speed"></em><b
+                                            class="pr-switch"></b></span></label>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="pr-step reveal">
+                            <div class="pr-step-head"><span class="pr-step-num">04</span>
+                                <h3>Delivery speed</h3>
+                            </div>
+                            <div class="pr-tiles">
+                                <label class="pr-tile">
+                                    <input type="radio" name="speed" value="standard" checked />
+                                    <span class="pr-tile-body"><i
+                                            class="fa-solid fa-person-walking"></i><strong>Standard</strong><small>Normal
+                                            queue</small></span>
+                                </label>
+                                <label class="pr-tile">
+                                    <input type="radio" name="speed" value="priority" />
+                                    <span class="pr-tile-body"><i
+                                            class="fa-solid fa-person-running"></i><strong>Priority
+                                            <em>+25%</em></strong><small>Faster turnaround</small></span>
+                                </label>
+                                <label class="pr-tile">
+                                    <input type="radio" name="speed" value="rush" />
+                                    <span class="pr-tile-body"><i class="fa-solid fa-bolt"></i><strong>Express
+                                            <em>+45%</em></strong><small>Top priority</small></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sticky summary -->
+                    <aside class="pr-summary reveal" aria-live="polite">
+                        <div class="pr-summary-glow" aria-hidden="true"></div>
+                        <span class="eyebrow">Estimated Budget</span>
+                        <div class="pr-total" id="calcTotal">₹8,500 – ₹10,000</div>
+                        <div class="pr-time"><i class="fa-regular fa-clock"></i> Estimated timeline: <strong
+                                id="calcTime">1–2 weeks</strong></div>
+
+                        <div class="pr-meter" aria-hidden="true"><span id="calcMeter"></span></div>
+                        <div class="pr-meter-labels"><span>Starter</span><span>Business</span><span>Web app</span></div>
+
+                        <div class="pr-breakdown" id="calcBreakdown"></div>
+
+                        <div class="pr-actions">
+                            <a class="btn btn-primary btn-block" id="calcContactLink" href="contact.html"><i
+                                    class="fa-solid fa-paper-plane"></i> Send This Estimate</a>
+                            <a class="btn btn-outline btn-block" id="calcWhatsappLink" href="https://wa.me/917259547588"
+                                target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Discuss on
+                                WhatsApp</a>
+                            <button class="pr-reset" type="button" id="calcReset"><i
+                                    class="fa-solid fa-rotate-left"></i> Reset calculator</button>
+                        </div>
+                        <p class="pr-note">* Ballpark estimate only. Final quote depends on content, integrations and
+                            custom design scope.</p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <h2>Need an exact quote?</h2>
+                    <p>Tell me about your project and I'll reply within 24 hours with ideas and a fixed price.</p>
+                    <a href="contact.html" class="btn btn-light magnetic"><i class="fa-solid fa-paper-plane"></i>
+                        Request Exact Quote</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="logo">&lt;Anirban<span>/</span>&gt;</a>
+            <a href="contact.html" class="footer-top">Request exact quote <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/917259547588" class="wa-float" target="_blank" rel="noopener"
+        aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>Chat with me</span></a>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+
+    <!-- Pricing: currency switch + cost calculator -->
+    <script>
+        (function () {
+            /* ---- Prices (INR). Edit these to match your real rates. ---- */
+            var USD_RATE = 85;                       // 1 USD = 85 INR
+            var PLANS = {
+                starter: { name: "Starter Website", base: 8000, pages: 5, perPage: 1200, weeks: [1, 2] },
+                business: { name: "Business Website", base: 18000, pages: 8, perPage: 1500, weeks: [2, 4] },
+                webapp: { name: "Custom Web App", base: 35000, pages: 10, perPage: 2500, weeks: [4, 8] }
+            };
+            var ADDONS = {
+                seo: { name: "SEO & JSON-LD Schema", price: 3000 },
+                booking: { name: "Booking / Enquiry Form", price: 2500 },
+                whatsapp: { name: "WhatsApp & Click-to-Call", price: 500 },
+                admin: { name: "Admin Panel & Login", price: 8000 },
+                hosting: { name: "Domain, Hosting & SSL", price: 3500 },
+                speed: { name: "Speed & Image Tuning", price: 2000 }
+            };
+            var SPEED = {
+                standard: { name: "Standard", extra: 0, time: 1 },
+                priority: { name: "Priority", extra: 0.25, time: 0.75 },
+                rush: { name: "Express", extra: 0.45, time: 0.55 }
+            };
+            var WHATSAPP = "917259547588";
+
+            var currency = "INR";
+            var $ = function (s) { return document.querySelector(s); };
+            var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+            function money(inr) {
+                if (currency === "USD") {
+                    var usd = Math.round(inr / USD_RATE / 5) * 5;
+                    return "$" + usd.toLocaleString("en-US");
+                }
+                var r = Math.round(inr / 500) * 500;
+                return "₹" + r.toLocaleString("en-IN");
+            }
+
+            /* ---- Currency switch ---- */
+            var sw = $(".pr-currency");
+            $$(".pr-currency button").forEach(function (btn, i) {
+                btn.addEventListener("click", function () {
+                    currency = btn.dataset.currency;
+                    $$(".pr-currency button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+                    sw.classList.toggle("is-usd", i === 1);
+                    renderPlans();
+                    calc();
+                });
+            });
+
+            function renderPlans() {
+                $$("[data-plan-price]").forEach(function (el) { el.textContent = money(PLANS[el.dataset.planPrice].base); });
+                $$("[data-addon]").forEach(function (el) { el.textContent = "+" + money(ADDONS[el.dataset.addon].price); });
+            }
+
+            /* ---- Animated number ---- */
+            var shown = { lo: 0, hi: 0 }, raf;
+            function animateTotal(lo, hi) {
+                cancelAnimationFrame(raf);
+                var from = { lo: shown.lo, hi: shown.hi }, t0 = performance.now(), dur = 450;
+                (function step(now) {
+                    var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+                    shown.lo = from.lo + (lo - from.lo) * e;
+                    shown.hi = from.hi + (hi - from.hi) * e;
+                    $("#calcTotal").textContent = money(shown.lo) + " – " + money(shown.hi);
+                    if (p < 1) raf = requestAnimationFrame(step);
+                })(t0);
+            }
+
+            /* ---- Calculator ---- */
+            var range = $("#calcPages");
+            function calc() {
+                var typeKey = $('input[name="projectType"]:checked').value;
+                var speedKey = $('input[name="speed"]:checked').value;
+                var plan = PLANS[typeKey], spd = SPEED[speedKey];
+                var pages = +range.value;
+
+                var pct = ((pages - range.min) / (range.max - range.min)) * 100;
+                range.style.setProperty("--fill", pct + "%");
+                $("#calcPagesVal").textContent = pages + (pages === 1 ? " page" : " pages");
+
+                var extraPages = Math.max(0, pages - plan.pages);
+                $("#calcPagesHint").textContent = extraPages
+                    ? plan.pages + " included in " + plan.name + ", " + extraPages + " extra at " + money(plan.perPage) + " each"
+                    : "Up to " + plan.pages + " pages are included in " + plan.name;
+
+                var rows = [[plan.name + " (base)", plan.base]];
+                if (extraPages) rows.push([extraPages + " extra page" + (extraPages > 1 ? "s" : ""), extraPages * plan.perPage]);
+                var chosen = [];
+                $$("#calcAddons input:checked").forEach(function (c) {
+                    rows.push([ADDONS[c.value].name, ADDONS[c.value].price]);
+                    chosen.push(ADDONS[c.value].name);
+                });
+                var subtotal = rows.reduce(function (s, r) { return s + r[1]; }, 0);
+                if (spd.extra) rows.push([spd.name + " delivery (+" + Math.round(spd.extra * 100) + "%)", subtotal * spd.extra]);
+
+                var total = subtotal * (1 + spd.extra);
+                var lo = total, hi = total * 1.18;
+                animateTotal(lo, hi);
+
+                var pageWeeks = extraPages / 5;
+                var wLo = Math.max(1, Math.round((plan.weeks[0] + pageWeeks) * spd.time));
+                var wHi = Math.max(wLo + 1, Math.round((plan.weeks[1] + pageWeeks) * spd.time));
+                var timeText = wLo + "–" + wHi + " weeks";
+                $("#calcTime").textContent = timeText;
+
+                $("#calcMeter").style.width = Math.min(100, (total / 80000) * 100) + "%";
+
+                $("#calcBreakdown").innerHTML = rows.map(function (r) {
+                    return '<div class="pr-row"><span>' + r[0].replace(/&/g, "&amp;") + "</span><b>" + money(r[1]) + "</b></div>";
+                }).join("");
+
+                var summary = plan.name + ", " + pages + " pages" +
+                    (chosen.length ? ", add-ons: " + chosen.join(", ") : "") +
+                    ", " + spd.name + " delivery. Estimate " + money(lo) + " – " + money(hi) + ", " + timeText + ".";
+                $("#calcContactLink").href = "contact.html?service=" + encodeURIComponent(plan.name) + "&estimate=" + encodeURIComponent(summary);
+                $("#calcWhatsappLink").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hi Anirban, I used your price calculator: " + summary);
+            }
+
+            $$(".pr-calc input").forEach(function (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); });
+
+            $("#calcReset").addEventListener("click", function () {
+                $('input[name="projectType"][value="starter"]').checked = true;
+                $('input[name="speed"][value="standard"]').checked = true;
+                range.value = 5;
+                $$("#calcAddons input").forEach(function (c) { c.checked = c.value === "whatsapp"; });
+                calc();
+            });
+
+            renderPlans();
+            calc();
+        })();
+    </script>
+
+    <!-- Pricing: click-to-open plan & delivery cards -->
+    <script>
+        (function () {
+            document.querySelectorAll("[data-pd-open]").forEach(function (card) {
+                card.addEventListener("click", function () {
+                    var dlg = document.getElementById(card.dataset.pdOpen);
+                    if (dlg && dlg.showModal) { dlg.showModal(); document.body.classList.add("pd-lock"); }
+                });
+            });
+
+            document.querySelectorAll(".pd-modal").forEach(function (dlg) {
+                dlg.querySelector(".pd-close").addEventListener("click", function () { dlg.close(); });
+                dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); }); // click outside
+                dlg.addEventListener("close", function () { document.body.classList.remove("pd-lock"); });
+            });
+
+            // "Use in calculator": selects the option, closes the pop-up, scrolls to the calculator
+            document.querySelectorAll("[data-pd-pick]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    var parts = btn.dataset.pdPick.split(":");
+                    var input = document.querySelector('input[name="' + parts[0] + '"][value="' + parts[1] + '"]');
+                    if (input) { input.checked = true; input.dispatchEvent(new Event("change", { bubbles: true })); }
+                    btn.closest("dialog").close();
+                    document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+                });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

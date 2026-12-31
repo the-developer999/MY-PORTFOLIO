@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work &amp; Projects | Anirban, Full Stack Developer</title>
+    <meta name="description"
+        content="Live websites and web apps built by Anirban Das: tourism, fintech, video streaming, trading dashboards, healthcare and creative coding. Open each project or read its case study." />
+    <link rel="canonical" href="https://code-with-anirban.in/work.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://code-with-anirban.in/work.html" />
+    <meta property="og:title" content="Work &amp; Projects | Anirban" />
+    <meta property="og:description"
+        content="Real, live products: tourism, fintech, streaming, trading, healthcare and creative coding." />
+    <meta property="og:image" content="https://code-with-anirban.in/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Favicons (all files live in /images) -->
+    <link rel="icon" href="images/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#07090f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="work-page">
+    <div class="preloader" id="preloader">
+        <div class="loader-logo">&lt;AD /&gt;</div>
+        <div class="loader-bar"><span></span></div>
+    </div>
+
+    <div class="dev-cursor" id="devCursor" aria-hidden="true"><img src="images/dev-cursor.png" alt="" /></div>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="bg-grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo nav-logo" aria-label="Anirban, home">
+            <svg class="nl-mark" viewBox="0 0 240 240" aria-hidden="true">
+                <defs>
+                    <linearGradient id="nlGrad" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="220" y2="230">
+                        <stop offset="0%" stop-color="#a78bfa" />
+                        <stop offset="40%" stop-color="#7c5cff" />
+                        <stop offset="70%" stop-color="#5b8cff" />
+                        <stop offset="100%" stop-color="#22d3ee" />
+                        <animate attributeName="x1" values="20;220;20" dur="8s" repeatCount="indefinite" />
+                        <animate attributeName="x2" values="220;20;220" dur="8s" repeatCount="indefinite" />
+                    </linearGradient>
+                    <radialGradient id="nlGlass" cx="35%" cy="25%" r="85%">
+                        <stop offset="0%" stop-color="#3a2a8f" />
+                        <stop offset="55%" stop-color="#160f3a" />
+                        <stop offset="100%" stop-color="#0a1626" />
+                    </radialGradient>
+                </defs>
+                <polygon class="nl-hex" points="120,12 212,65 212,175 120,228 28,175 28,65" fill="url(#nlGlass)"
+                    stroke="url(#nlGrad)" stroke-width="13" stroke-linejoin="round" />
+                <path d="M58 166 L92 76 L126 166 M73 136 H111" fill="none" stroke="url(#nlGrad)" stroke-width="19"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M156 78 V162 H163 C194 162 202 142 202 120 C202 98 194 78 163 78 Z" fill="none"
+                    stroke="url(#nlGrad)" stroke-width="19" stroke-linejoin="round" />
+                <path class="nl-slash" d="M133 172 L147 68" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" />
+            </svg>
+            <!-- <span class="nl-text">
+                <strong><em>ANIRBAN</em></strong>
+                <small>The-Creative Dev<i>_</i></small>
+            </span> -->
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="work.html" class="active">Work</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="index.html#hire">Why Me</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i
+                    class="fa-solid fa-moon"></i></button>
+            <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. PAGE HERO -->
+        <section class="wk-hero">
+            <div class="container">
+                <span class="eyebrow reveal">Portfolio · Live Projects</span>
+                <h1 class="wk-title reveal">Work that's <span>live, fast</span><br />and built to grow a business</h1>
+                <p class="wk-lead reveal">Every project below is a real product you can open right now: a client tourism
+                    website, fintech and trading tools, a streaming app, a healthcare site and some creative coding.
+                    Click any card to see the goal and what I built.</p>
+
+                <div class="wk-stats reveal">
+                    <div><b>150+</b><span>Live projects</span></div>
+                    <div><b>90+</b><span>Live client sites</span></div>
+                    <div><b>100%</b><span>Responsive</span></div>
+                    <div><b>100%</b><span>Works on mobile and desktop</span></div>
+                </div>
+
+                <div class="wk-hero-cta reveal">
+                    <a href="#projects" class="btn btn-primary magnetic"><i class="fa-solid fa-layer-group"></i> Browse
+                        Projects</a>
+                    <a href="contact.html" class="btn btn-outline magnetic"><i class="fa-solid fa-paper-plane"></i>
+                        Start Your Project</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FEATURED CLIENT PROJECT -->
+        <section class="section wk-featured-wrap">
+            <div class="container">
+                <div class="wk-label reveal"><i class="fa-solid fa-star"></i> Featured client project</div>
+                <div class="featured-project wk-featured reveal">
+                    <a href="https://sundarbanriverview.com" target="_blank" rel="noopener" class="browser tilt">
+                        <div class="browser-bar"><span></span><span></span><span></span>
+                            <p>sundarbanriverview.com</p>
+                        </div>
+                        <img src="images/sundarban-riverview.jpg" alt="Sundarban Riverview website" width="1200"
+                            height="750" loading="lazy" decoding="async" />
+                    </a>
+                    <div class="featured-info">
+                        <span class="live-badge"><span class="pulse"></span> LIVE CLIENT WEBSITE</span>
+                        <h3>Sundarban Riverview</h3>
+                        <p>Production tourism website for Sundarban tour packages from Kolkata. It features tiger safari
+                            journeys, village stays, a trip planner and WhatsApp booking. It is live and serves real
+                            travellers.</p>
+                        <div class="wk-facts">
+                            <div><i class="fa-solid fa-briefcase"></i><span>Client</span><b>Tour operator</b></div>
+                            <div><i class="fa-solid fa-mobile-screen"></i><span>Built for</span><b>Phones first</b>
+                            </div>
+                            <div><i class="fa-brands fa-whatsapp"></i><span>Bookings</span><b>WhatsApp</b></div>
+                        </div>
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-check"></i> Cinematic hero with booking calls-to-action</li>
+                            <li><i class="fa-solid fa-check"></i> Tour packages, FAQs &amp; journey pages</li>
+                            <li><i class="fa-solid fa-check"></i> SEO-optimised, mobile-first layout</li>
+                        </ul>
+                        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SEO</span></div>
+                        <a href="https://sundarbanriverview.com" target="_blank" rel="noopener"
+                            class="btn btn-primary"><i class="fa-solid fa-globe"></i> Visit Website</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ALL PROJECTS -->
+        <section class="section alt" id="projects">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Few Demo Projects</span>
+                    <h2 class="section-title">Pick a category, <span>open a project</span></h2>
+                    <p class="section-sub">Hover a card for the live demo, or click it for a quick case study.</p>
+                </div>
+
+                <div class="filters wk-filters reveal">
+                    <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i> All
+                        <em>6</em></button>
+                    <button class="filter-btn" data-filter="web"><i class="fa-solid fa-globe"></i> Websites
+                        <em>2</em></button>
+                    <button class="filter-btn" data-filter="app"><i class="fa-solid fa-cube"></i> Web Apps
+                        <em>3</em></button>
+                    <button class="filter-btn" data-filter="creative"><i class="fa-solid fa-wand-magic-sparkles"></i>
+                        Creative <em>1</em></button>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-card reveal" data-category="app" data-case="kreditflex">
+                        <div class="project-img">
+                            <span class="wk-num">01</span>
+                            <img src="images/kreditflex.webp" alt="KreditFlex instant personal loan portal" width="960"
+                                height="600" loading="lazy" decoding="async" />
+                            <span class="live-chip"><span class="pulse"></span> Live</span>
+                            <div class="overlay"><a href="https://anirbanthedeveloper-commits.github.io/KREDIT-FLEX/"
+                                    target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a><button
+                                    class="btn btn-outline btn-sm case-btn" type="button"><i
+                                        class="fa-solid fa-book-open"></i> Case Study</button></div>
+                        </div>
+                        <div class="project-info">
+                            <span class="cat">FinTech Web App</span>
+                            <h3>KreditFlex India</h3>
+                            <p>Instant personal loan portal with a live EMI calculator, loan amount and tenure sliders,
+                                and a 4-step flow: amount, KYC, work details and payout.</p>
+                            <div class="tags">
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>FinTech</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal" data-category="app" data-case="streamtube">
+                        <div class="project-img">
+                            <span class="wk-num">02</span>
+                            <img src="images/streamtube.webp" alt="StreamTube video streaming app" width="960"
+                                height="600" loading="lazy" decoding="async" />
+                            <span class="live-chip"><span class="pulse"></span> Live</span>
+                            <div class="overlay"><a href="https://anirbanthedeveloper-commits.github.io/Stream-Tube/"
+                                    target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i
+                                        class="fa-solid fa-play"></i> Live Demo</a><button
+                                    class="btn btn-outline btn-sm case-btn" type="button"><i
+                                        class="fa-solid fa-book-open"></i> Case Study</button></div>
+                        </div>
+                        <div class="project-info">
+                            <span class="cat">Video Streaming App</span>
+                            <h3>StreamTube</h3>
+                            <p>A faster, cleaner way to watch YouTube videos and Shorts, with playlists, history, likes,
+                                a mini player, a sleep timer and keyboard shortcuts. No account needed.</p>
+                            <div class="tags"><span>JavaScript</span><span>YouTube API</span><span>LocalStorage</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal" data-category="app" data-case="meridian">
+                        <div class="project-img">
+                            <span class="wk-num">03</span>
+                            <img src="images/meridian-terminal.webp" alt="Meridian Terminal live trading dashboard"
+                                width="960" height="600" loading="lazy" decoding="async" />
+                            <span class="live-chip"><span class="pulse"></span> Live</span>
+                            <div class="overlay"><a
+                                    href="https://anirbanthedeveloper-commits.github.io/MERIDIAN-TERMINAL-live-trading-/"
+                                    target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i
+                                        class="fa-solid fa-chart-line"></i> Live Demo</a><button
+                                    class="btn btn-outline btn-sm case-btn" type="button"><i
+                                        class="fa-solid fa-book-open"></i> Case Study</button></div>
+                        </div>
+                        <div class="project-info">
+                            <span class="cat">Trading Dashboard</span>
+                            <h3>Meridian Terminal</h3>
+                            <p>Live market terminal with real-time TradingView charts, technical ratings, symbol news, a
+                                watchlist, a trade planner and an options view in one workspace.</p>
+                            <div class="tags"><span>JavaScript</span><span>TradingView</span><span>Live Data</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal" data-category="web" data-case="care4cure">
+                        <div class="project-img">
+                            <span class="wk-num">04</span>
+                            <img src="images/care4cure.webp" alt="care4Cure home healthcare website" width="960"
+                                height="600" loading="lazy" decoding="async" />
+                            <span class="live-chip"><span class="pulse"></span> Live</span>
+                            <div class="overlay"><a href="https://anirbanthedeveloper-commits.github.io/CARE4CURE/"
+                                    target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a><button
+                                    class="btn btn-outline btn-sm case-btn" type="button"><i
+                                        class="fa-solid fa-book-open"></i> Case Study</button></div>
+                        </div>
+                        <div class="project-info">
+                            <span class="cat">Healthcare Website</span>
+                            <h3>care4Cure</h3>
+                            <p>Home healthcare website for nursing, physiotherapy, elderly and post-operative care, with
+                                service pages, a gallery, reviews, FAQs and a "Book a Visit" form.</p>
+                            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SEO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal" data-category="web" data-case="darktrails">
+                        <div class="project-img">
+                            <span class="wk-num">05</span>
+                            <img src="images/sundarban-dark-trails.jpg"
+                                alt="Sundarban Dark Trails wildlife tourism website" width="960" height="600"
+                                loading="lazy" decoding="async" />
+                            <span class="live-chip"><span class="pulse"></span> Live</span>
+                            <div class="overlay"><a href="https://the-developer999.github.io/SUNDARBAN-DARK-TRAILS/"
+                                    target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a><button
+                                    class="btn btn-outline btn-sm case-btn" type="button"><i
+                                        class="fa-solid fa-book-open"></i> Case Study</button></div>
+                        </div>
+                        <div class="project-info">
+                            <span class="cat">Tourism Website</span>
+                            <h3>Sundarban Dark Trails</h3>
+                            <p>Wildlife tourism site with tour packages, a price calculator, a watchtower guide and
+                                safari availability search.</p>
+                            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal" data-category="creative" data-case="hacker">
+                        <div class="project-img">
+                            <span class="wk-num">06</span>
+                            <img src="images/hacker-wallpaper.jpg" alt="Devilish hacker animated live wallpaper"
+                                width="960" height="600" loading="lazy" decoding="async" />
+                            <span class="live-chip"><span class="pulse"></span> Live</span>
+                            <div class="overlay"><a href="https://the-developer999.github.io/HACKER--WALLPAPER/"
+                                    target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a><button
+                                    class="btn btn-outline btn-sm case-btn" type="button"><i
+                                        class="fa-solid fa-book-open"></i> Case Study</button></div>
+                        </div>
+                        <div class="project-info">
+                            <span class="cat">Creative Coding</span>
+                            <h3>Devilish Hacker Wallpaper</h3>
+                            <p>Animated hacker-themed live wallpaper with glowing code effects, built with pure HTML,
+                                CSS and JavaScript.</p>
+                            <div class="tags">
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Animation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HOW EACH PROJECT IS BUILT -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Behind every project</span>
+                    <h2 class="section-title">The standard <span>I build to</span></h2>
+                    <p class="section-sub">Whatever the industry, every site and app gets the same care.</p>
+                </div>
+                <div class="wk-standards">
+                    <div class="wk-std reveal"><i class="fa-solid fa-mobile-screen-button"></i>
+                        <h3>Mobile-first</h3>
+                        <p>Designed for phones first, then scaled up, so it feels right on every screen.</p>
+                    </div>
+                    <div class="wk-std reveal"><i class="fa-solid fa-bolt"></i>
+                        <h3>Fast loading</h3>
+                        <p>Light code, compressed images and lazy loading keep pages quick.</p>
+                    </div>
+                    <div class="wk-std reveal"><i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <h3>SEO-ready</h3>
+                        <p>Clean structure, page titles and meta tags so Google can understand the site.</p>
+                    </div>
+                    <div class="wk-std reveal"><i class="fa-solid fa-code"></i>
+                        <h3>Hand-written code</h3>
+                        <p>No heavy page builders: just clean HTML, CSS and JavaScript that's easy to grow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CTA -->
+        <section class="section">
+            <div class="container">
+                <div class="wk-cta reveal">
+                    <span class="wk-cta-glow" aria-hidden="true"></span>
+                    <h2>Your project could be <span>next</span></h2>
+                    <p>Tell me what you need. I'll reply with a clear plan, timeline and price.</p>
+                    <div class="wk-hero-cta">
+                        <a href="contact.html" class="btn btn-primary magnetic"><i class="fa-solid fa-paper-plane"></i>
+                            Get a Free Quote</a>
+                        <a href="pricing.html" class="btn btn-outline magnetic"><i class="fa-solid fa-tags"></i> See
+                            Pricing</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="footer-logo"><img src="images/favicon.svg" alt="" width="32" height="32" />
+                Anirban</a>
+            <a href="#top" class="footer-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to
+                top <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/917259547588" class="wa-float" target="_blank" rel="noopener"
+        aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>Chat with me</span></a>
+
+    <!-- Project case study modal -->
+    <div class="modal" id="caseModal" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+            <button class="modal-close" id="caseClose" type="button" aria-label="Close"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <img id="caseImg" alt="" width="960" height="600" />
+            <div class="modal-body">
+                <span class="cat" id="caseCat"></span>
+                <h3 id="caseTitle"></h3>
+                <div class="case-cols">
+                    <div>
+                        <h5><i class="fa-solid fa-bullseye"></i> The goal</h5>
+                        <p id="caseGoal"></p>
+                    </div>
+                    <div>
+                        <h5><i class="fa-solid fa-wand-magic-sparkles"></i> What I built</h5>
+                        <ul id="caseBuilt"></ul>
+                    </div>
+                </div>
+                <div class="tags" id="caseTags"></div>
+                <a id="caseLink" href="#" target="_blank" rel="noopener" class="btn btn-primary"><i
+                        class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Site</a>
+            </div>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
