@@ -81,8 +81,9 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html#home">Home</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="index.html#services">Services</a></li>
+                <li><a href="services.html">Services</a></li>
                 <li><a href="pricing.html" class="active">Pricing</a></li>
+                <li><a href="skills.html">Skills</a></li>
                 <li><a href="work.html">Work</a></li>
                 <li><a href="why-me.html">Why Me</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -132,7 +133,7 @@
                     <h3>Starter Website</h3>
                     <p class="pr-plan-for">For homestays, shops and personal brands</p>
                     <div class="pr-plan-price"><small>from</small><strong
-                            data-plan-price="starter">₹8,000</strong><em>+</em></div>
+                            data-plan-price="starter">₹14,000-18,000</strong><em>+</em></div>
                     <ul class="pr-plan-list">
                         <li><i class="fa-solid fa-check"></i> Up to 5 pages</li>
                         <li><i class="fa-solid fa-check"></i> Mobile-first responsive design</li>
@@ -605,7 +606,7 @@
                     <aside class="pr-summary reveal" aria-live="polite">
                         <div class="pr-summary-glow" aria-hidden="true"></div>
                         <span class="eyebrow">Estimated Budget</span>
-                        <div class="pr-total" id="calcTotal">₹8,500 – ₹10,000</div>
+                        <div class="pr-total" id="calcTotal">₹14,000 – ₹18,000</div>
                         <div class="pr-time"><i class="fa-regular fa-clock"></i> Estimated timeline: <strong
                                 id="calcTime">1–2 weeks</strong></div>
 
@@ -664,16 +665,16 @@
             /* ---- Prices (INR). Edit these to match your real rates. ---- */
             var USD_RATE = 85;                       // 1 USD = 85 INR
             var PLANS = {
-                starter: { name: "Starter Website", base: 8000, pages: 5, perPage: 1200, weeks: [1, 2] },
-                business: { name: "Business Website", base: 18000, pages: 8, perPage: 1500, weeks: [2, 4] },
-                webapp: { name: "Custom Web App", base: 35000, pages: 10, perPage: 2500, weeks: [4, 8] }
+                starter: { name: "Starter Website", base: 15000, pages: 5, perPage: 1200, weeks: [1, 2] },
+                business: { name: "Business Website", base: 25000, pages: 8, perPage: 1500, weeks: [2, 4] },
+                webapp: { name: "Custom Web App", base: 37000, pages: 10, perPage: 2500, weeks: [4, 8] }
             };
             var ADDONS = {
-                seo: { name: "SEO & JSON-LD Schema", price: 3000 },
+                seo: { name: "SEO & JSON-LD Schema", price: 4449 },
                 booking: { name: "Booking / Enquiry Form", price: 2500 },
-                whatsapp: { name: "WhatsApp & Click-to-Call", price: 500 },
-                admin: { name: "Admin Panel & Login", price: 8000 },
-                hosting: { name: "Domain, Hosting & SSL", price: 3500 },
+                whatsapp: { name: "WhatsApp & Click-to-Call", price: 1500 },
+                admin: { name: "Admin Panel & Login", price: 15000 },
+                hosting: { name: "shared Hosting & Login", price: 9500 },
                 speed: { name: "Speed & Image Tuning", price: 2000 }
             };
             var SPEED = {
@@ -729,6 +730,7 @@
 
             /* ---- Calculator ---- */
             var range = $("#calcPages");
+            var lastEstimate = null;
             function calc() {
                 var typeKey = $('input[name="projectType"]:checked').value;
                 var speedKey = $('input[name="speed"]:checked').value;
@@ -775,9 +777,26 @@
                     ", " + spd.name + " delivery. Estimate " + money(lo) + " – " + money(hi) + ", " + timeText + ".";
                 $("#calcContactLink").href = "contact.html?service=" + encodeURIComponent(plan.name) + "&estimate=" + encodeURIComponent(summary);
                 $("#calcWhatsappLink").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hi Anirban, I used your price calculator: " + summary);
+                // Save everything the user picked, so contact.html can send it on WhatsApp
+                lastEstimate = {
+                    service: plan.name,
+                    pages: pages,
+                    addons: chosen,
+                    speed: spd.name,
+                    currency: currency,
+                    total: money(lo) + " – " + money(hi),
+                    timeline: timeText,
+                    breakdown: rows.map(function (r) { return r[0] + ": " + money(r[1]); }),
+                    savedAt: Date.now()
+                };
             }
 
             $$(".pr-calc input").forEach(function (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); });
+            /* ---- "Send This Estimate": save all choices, then open contact.html ---- */
+            $("#calcContactLink").addEventListener("click", function () {
+                calc(); // make sure the saved copy matches what is on screen
+                try { localStorage.setItem("pricingEstimate", JSON.stringify(lastEstimate)); } catch (err) { }
+            });
 
             $("#calcReset").addEventListener("click", function () {
                 $('input[name="projectType"][value="starter"]').checked = true;
