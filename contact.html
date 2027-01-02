@@ -44,6 +44,76 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
   </noscript>
+  <!-- Estimate card (from pricing calculator) -->
+  <style>
+    .est-card {
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      background: color-mix(in srgb, var(--primary) 8%, transparent);
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .est-card[hidden] {
+      display: none;
+    }
+
+    .est-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 600;
+    }
+
+    .est-head i {
+      color: var(--accent);
+      margin-right: .35rem;
+    }
+
+    .est-remove {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: .85rem;
+    }
+
+    .est-remove:hover {
+      color: #f87171;
+    }
+
+    .est-total {
+      font-family: "Space Grotesk";
+      font-size: 1.6rem;
+      margin: .4rem 0 .6rem;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .est-list {
+      list-style: none;
+      display: grid;
+      gap: .3rem;
+      font-size: .9rem;
+      color: var(--muted);
+      margin-bottom: .7rem;
+    }
+
+    .est-list b {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .est-edit {
+      font-size: .85rem;
+      color: var(--accent);
+    }
+  </style>
+
 </head>
 
 <body>
@@ -97,9 +167,9 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html#home">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="index.html#services">Services</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="skills.html">Skills</a></li>
         <li><a href="work.html">Work</a></li>
         <li><a href="why-me.html">Why Me</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
@@ -144,6 +214,17 @@
             </div>
           </div>
           <form class="contact-form reveal" id="contactForm" novalidate>
+            <!-- Filled in automatically when the visitor comes from the pricing calculator -->
+            <div class="est-card" id="estCard" hidden>
+              <div class="est-head">
+                <span><i class="fa-solid fa-calculator"></i> Your estimate</span>
+                <button type="button" class="est-remove" id="estRemove" aria-label="Remove estimate"><i
+                    class="fa-solid fa-xmark"></i> Remove</button>
+              </div>
+              <div class="est-total" id="estTotal"></div>
+              <ul class="est-list" id="estList"></ul>
+              <a href="pricing.html#calculator" class="est-edit"><i class="fa-solid fa-pen"></i> Change estimate</a>
+            </div>
             <div class="form-row">
               <div class="form-group"><input type="text" id="name" placeholder=" " /><label for="name">Your
                   Name</label><small></small></div>
@@ -193,44 +274,114 @@
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-  <!-- Send contact form bookings to WhatsApp (no API needed) -->
+  <!-- Send contact form bookings (and any pricing estimate) to WhatsApp, no API needed -->
   <script>
     (function () {
       var WHATSAPP_NUMBER = "917259547588"; // country code + number, no + or spaces
       var form = document.getElementById("contactForm");
       if (!form) return;
       var success = document.getElementById("formSuccess");
+      var serviceSelect = form.querySelector("#service");
+
+      /* ---- 1. Load the estimate saved by pricing.html ---- */
+      var estimate = null;
+      try { estimate = JSON.parse(localStorage.getItem("pricingEstimate") || "null"); } catch (err) { }
+      // backup: if storage was blocked, use the summary in the link (?estimate=...)
+      var params = new URLSearchParams(location.search);
+      if (!estimate && params.get("estimate")) {
+        estimate = { service: params.get("service") || "", summaryText: params.get("estimate") };
+      }
+
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
+
+      function showEstimate() {
+        var card = document.getElementById("estCard");
+        if (!estimate) { card.hidden = true; return; }
+        card.hidden = false;
+        if (estimate.summaryText) {
+          document.getElementById("estTotal").textContent = "";
+          document.getElementById("estList").innerHTML = "<li>" + esc(estimate.summaryText) + "</li>";
+        } else {
+          document.getElementById("estTotal").textContent = estimate.total;
+          document.getElementById("estList").innerHTML = [
+            ["Project", estimate.service],
+            ["Pages", estimate.pages],
+            ["Add-ons", estimate.addons.length ? estimate.addons.join(", ") : "None"],
+            ["Delivery", estimate.speed],
+            ["Timeline", estimate.timeline]
+          ].map(function (r) { return "<li><b>" + r[0] + ":</b> " + esc(r[1]) + "</li>"; }).join("");
+        }
+        // pre-select the matching service
+        if (estimate.service) {
+          var opt = Array.prototype.find.call(serviceSelect.options, function (o) { return o.text === estimate.service; });
+          if (opt) { serviceSelect.value = opt.value || opt.text; serviceSelect.style.color = "var(--text)"; }
+        }
+      }
+      showEstimate();
+
+      document.getElementById("estRemove").addEventListener("click", function () {
+        estimate = null;
+        try { localStorage.removeItem("pricingEstimate"); } catch (err) { }
+        history.replaceState(null, "", location.pathname);
+        showEstimate();
+      });
+
+      /* ---- 2. Build the WhatsApp message ---- */
+      function estimateText() {
+        if (!estimate) return "";
+        if (estimate.summaryText) return "\n\n*Price calculator estimate:*\n" + estimate.summaryText;
+        return "\n\n*Price calculator estimate*\n" +
+          "*Project type:* " + estimate.service + "\n" +
+          "*Pages:* " + estimate.pages + "\n" +
+          "*Add-ons:* " + (estimate.addons.length ? estimate.addons.join(", ") : "None") + "\n" +
+          "*Delivery:* " + estimate.speed + "\n" +
+          "*Estimated budget:* " + estimate.total + "\n" +
+          "*Estimated timeline:* " + estimate.timeline + "\n" +
+          "*Breakdown:*\n- " + estimate.breakdown.join("\n- ");
+      }
+
       var setError = function (input, msg) {
         var g = input.parentElement;
         g.classList.toggle("error", !!msg);
         g.querySelector("small").textContent = msg;
       };
+
+      /* ---- 3. On "Send Message": validate, then open WhatsApp ---- */
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         e.stopImmediatePropagation(); // stops the old "fake thank you" handler in script.js
         var name = form.querySelector("#name"), email = form.querySelector("#email"),
-          service = form.querySelector("#service"), message = form.querySelector("#message");
+          service = serviceSelect, message = form.querySelector("#message");
         var ok = true;
         [name, email, service, message].forEach(function (f) { setError(f, ""); });
         if (name.value.trim().length < 2) { setError(name, "Please enter your name"); ok = false; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { setError(email, "Please enter a valid email"); ok = false; }
         if (!service.value) { setError(service, "Please choose a service"); ok = false; }
-        if (message.value.trim().length < 10) { setError(message, "Tell me a little more (10+ characters)"); ok = false; }
+        // with an estimate attached, project details are optional
+        if (!estimate && message.value.trim().length < 10) { setError(message, "Tell me a little more (10+ characters)"); ok = false; }
         if (!ok) return;
+
         var text = "Hi Anirban, I'd like to book a project.\n\n" +
           "*Name:* " + name.value.trim() + "\n" +
           "*Email:* " + email.value.trim() + "\n" +
-          "*Service:* " + service.options[service.selectedIndex].text + "\n" +
-          "*Project details:*\n" + message.value.trim();
+          "*Service:* " + service.options[service.selectedIndex].text +
+          (message.value.trim() ? "\n*Project details:*\n" + message.value.trim() : "") +
+          estimateText();
+
         var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
         var win = window.open(url, "_blank");
         if (win) win.opener = null;
         else window.location.href = url; // if a popup blocker stops the new tab
+
         if (success) {
           success.textContent = "Opening WhatsApp... just tap Send there, " + name.value.trim() + "!";
           setTimeout(function () { success.textContent = ""; }, 6000);
         }
         form.reset();
+        estimate = null; // estimate has been sent, clear it
+        try { localStorage.removeItem("pricingEstimate"); } catch (err) { }
+        history.replaceState(null, "", location.pathname);
+        showEstimate();
       }, true);
     })();
   </script>
