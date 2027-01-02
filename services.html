@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services | Anirban, Freelance Full Stack Developer</title>
+    <meta name="description"
+        content="Web development services by Anirban: website development, backend and PHP apps, UI/UX design, browser games, SEO and performance, hosting and deployment." />
+    <meta name="theme-color" content="#07090f" />
+    <link rel="canonical" href="https://code-with-anirban.in/services.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Code with Anirban" />
+    <meta property="og:url" content="https://code-with-anirban.in/services.html" />
+    <meta property="og:title" content="Services | Anirban, Full Stack Developer" />
+    <meta property="og:description"
+        content="Websites, PHP web apps, UI/UX design, SEO, hosting and browser games, built by Anirban." />
+    <meta property="og:image" content="https://code-with-anirban.in/images/profile.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Favicons (all files live in /images) -->
+    <link rel="icon" href="images/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <!-- fonts & icon sets load without blocking the page -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+        media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" media="print"
+        onload="this.media='all'" />
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+    </noscript>
+    <!-- Services page styles (only used on this page) -->
+    <style>
+        .why-hero-inner {
+            max-width: 780px;
+        }
+
+        /* animated gradient heading */
+        .sv-hero h1 span {
+            background: linear-gradient(90deg, #a78bfa, #7c5cff, #22d3ee, #f472b6, #a78bfa);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: svShine 8s linear infinite;
+        }
+
+        @keyframes svShine {
+            to {
+                background-position: 300% 0;
+            }
+        }
+
+        /* quick-jump pills under the hero */
+        .sv-jump {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-top: 2rem;
+        }
+
+        .sv-jump a {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .55rem 1rem;
+            border-radius: 999px;
+            font-size: .85rem;
+            color: var(--text);
+            background: var(--card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            transition: transform .3s, border-color .3s, box-shadow .3s;
+        }
+
+        .sv-jump a i {
+            color: var(--accent);
+        }
+
+        .sv-jump a:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(124, 92, 255, .25);
+        }
+
+        /* services grid */
+        .sv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+        }
+
+        .sv-card {
+            display: block;
+            color: inherit;
+            transition-delay: calc(var(--d, 0) * 120ms);
+        }
+
+        .sv-card-inner {
+            position: relative;
+            height: 100%;
+            border-radius: var(--radius);
+            background: var(--card-solid);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            isolation: isolate;
+            display: flex;
+            flex-direction: column;
+            transition: transform .25s ease-out, box-shadow .4s;
+            will-change: transform;
+        }
+
+        /* rotating gradient border, shown on hover */
+        .sv-card-inner::before {
+            content: "";
+            position: absolute;
+            inset: -60%;
+            z-index: -2;
+            background: conic-gradient(from 0deg, transparent 0 60%, #7c5cff, #22d3ee, #f472b6, transparent 95%);
+            opacity: 0;
+            transition: opacity .4s;
+            animation: svSpin 4s linear infinite;
+        }
+
+        .sv-card-inner::after {
+            content: "";
+            position: absolute;
+            inset: 1px;
+            z-index: -1;
+            border-radius: calc(var(--radius) - 1px);
+            background: var(--card-solid);
+        }
+
+        @keyframes svSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .sv-card:hover .sv-card-inner::before {
+            opacity: 1;
+        }
+
+        .sv-card:hover .sv-card-inner {
+            box-shadow: 0 25px 60px rgba(124, 92, 255, .28);
+        }
+
+        /* spotlight that follows the mouse */
+        .sv-body {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1.6rem 1.6rem 1.8rem;
+        }
+
+        .sv-card-inner .sv-spot {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 92, 255, .18), transparent 60%);
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .sv-card:hover .sv-spot {
+            opacity: 1;
+        }
+
+        /* image with zoom + shine sweep */
+        .sv-media {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+        }
+
+        .sv-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .8s cubic-bezier(.2, .8, .2, 1), filter .5s;
+            filter: saturate(.9);
+        }
+
+        .sv-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, var(--card-solid) 100%);
+        }
+
+        .sv-media::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            z-index: 1;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+            transform: skewX(-20deg);
+        }
+
+        .sv-card:hover .sv-media img {
+            transform: scale(1.1);
+            filter: saturate(1.1);
+        }
+
+        .sv-card:hover .sv-media::before {
+            animation: svSweep .9s ease;
+        }
+
+        @keyframes svSweep {
+            to {
+                left: 130%;
+            }
+        }
+
+        .sv-num {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 2;
+            font-family: "JetBrains Mono", monospace;
+            font-size: .8rem;
+            font-weight: 600;
+            padding: .3rem .7rem;
+            border-radius: 999px;
+            color: #fff;
+            background: rgba(7, 9, 15, .55);
+            border: 1px solid rgba(255, 255, 255, .15);
+            backdrop-filter: blur(8px);
+        }
+
+        .sv-icon {
+            position: absolute;
+            left: 1.6rem;
+            bottom: -4px;
+            z-index: 2;
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: var(--grad);
+            color: #fff;
+            font-size: 1.4rem;
+            box-shadow: 0 12px 30px rgba(124, 92, 255, .45);
+            transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+        }
+
+        .sv-card:hover .sv-icon {
+            transform: translateY(-6px) rotate(-8deg) scale(1.08);
+        }
+
+        .sv-body h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.35rem;
+            margin: .4rem 0 .35rem;
+        }
+
+        .sv-tag {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: .92rem;
+            margin-bottom: .6rem;
+        }
+
+        .sv-body p {
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .sv-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .45rem;
+            margin: 1.1rem 0 1.3rem;
+            padding: 0;
+            list-style: none;
+        }
+
+        .sv-chips li {
+            font-size: .75rem;
+            padding: .3rem .7rem;
+            border-radius: 999px;
+            color: var(--text);
+            background: rgba(124, 92, 255, .12);
+            border: 1px solid rgba(124, 92, 255, .25);
+        }
+
+        .sv-more {
+            margin-top: auto;
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .sv-more i {
+            transition: transform .3s;
+        }
+
+        .sv-card:hover .sv-more i {
+            transform: translateX(6px);
+        }
+
+        /* "every service includes" strip */
+        .sv-includes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+
+        .sv-inc {
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            background: var(--card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            transition: transform .35s, border-color .35s;
+        }
+
+        .sv-inc:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+        }
+
+        .sv-inc i {
+            font-size: 1.3rem;
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            margin-bottom: .9rem;
+            color: var(--accent);
+            background: rgba(34, 211, 238, .1);
+        }
+
+        .sv-inc h4 {
+            margin-bottom: .35rem;
+        }
+
+        .sv-inc p {
+            color: var(--muted);
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .sv-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sv-includes {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+
+            .sv-grid,
+            .sv-includes {
+                grid-template-columns: 1fr;
+            }
+
+            .sv-card {
+                transition-delay: 0ms;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .sv-hero h1 span,
+            .sv-card-inner::before {
+                animation: none;
+            }
+
+            .sv-card:hover .sv-media::before {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader-logo">&lt;AD /&gt;</div>
+        <div class="loader-bar"><span></span></div>
+    </div>
+
+    <div class="dev-cursor" id="devCursor" aria-hidden="true"><img src="images/dev-cursor.png" alt="" /></div>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="bg-grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo nav-logo" aria-label="Anirban, home">
+            <svg class="nl-mark" viewBox="0 0 240 240" aria-hidden="true">
+                <defs>
+                    <linearGradient id="nlGrad" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="220" y2="230">
+                        <stop offset="0%" stop-color="#a78bfa" />
+                        <stop offset="40%" stop-color="#7c5cff" />
+                        <stop offset="70%" stop-color="#5b8cff" />
+                        <stop offset="100%" stop-color="#22d3ee" />
+                        <animate attributeName="x1" values="20;220;20" dur="8s" repeatCount="indefinite" />
+                        <animate attributeName="x2" values="220;20;220" dur="8s" repeatCount="indefinite" />
+                    </linearGradient>
+                    <radialGradient id="nlGlass" cx="35%" cy="25%" r="85%">
+                        <stop offset="0%" stop-color="#3a2a8f" />
+                        <stop offset="55%" stop-color="#160f3a" />
+                        <stop offset="100%" stop-color="#0a1626" />
+                    </radialGradient>
+                </defs>
+                <polygon class="nl-hex" points="120,12 212,65 212,175 120,228 28,175 28,65" fill="url(#nlGlass)"
+                    stroke="url(#nlGrad)" stroke-width="13" stroke-linejoin="round" />
+                <path d="M58 166 L92 76 L126 166 M73 136 H111" fill="none" stroke="url(#nlGrad)" stroke-width="19"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M156 78 V162 H163 C194 162 202 142 202 120 C202 98 194 78 163 78 Z" fill="none"
+                    stroke="url(#nlGrad)" stroke-width="19" stroke-linejoin="round" />
+                <path class="nl-slash" d="M133 172 L147 68" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" />
+            </svg>
+        </a>
+
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="work.html">Work</a></li>
+                <li><a href="why-me.html">Why Me</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i
+                    class="fa-solid fa-moon"></i></button>
+            <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- SERVICES HERO -->
+        <section class="svc-hero sv-hero" id="top">
+            <canvas id="particles"></canvas>
+            <div class="container">
+                <div class="why-hero-inner reveal">
+                    <div class="breadcrumb"><a href="index.html">Home</a><i
+                            class="fa-solid fa-chevron-right"></i><span>Services</span></div>
+                    <div class="status-pill"><span class="pulse"></span> Available for freelance</div>
+                    <h1>What I can <span>do for you</span></h1>
+                    <p class="svc-tagline">Design, development, SEO and hosting, all from one developer</p>
+                    <p class="svc-intro">From your first website to a custom admin panel, I build everything by hand so
+                        it's fast, looks premium and brings you real enquiries. Pick a service to see exactly what's
+                        included.</p>
+                    <div class="hero-btns">
+                        <a href="contact.html" class="btn btn-primary magnetic"><i class="fa-solid fa-paper-plane"></i>
+                            Get a Free Quote</a>
+                        <a href="pricing.html" class="btn btn-outline magnetic"><i class="fa-solid fa-tags"></i>
+                            See Pricing</a>
+                    </div>
+                    <div class="sv-jump">
+                        <a href="service.html?s=website-development"><i class="fa-solid fa-laptop-code"></i> Website
+                            Development</a>
+                        <a href="service.html?s=backend-php-apps"><i class="fa-solid fa-server"></i> Backend &amp; PHP
+                            Apps</a>
+                        <a href="service.html?s=ui-ux-design"><i class="fa-solid fa-pen-ruler"></i> UI / UX Design</a>
+                        <a href="service.html?s=browser-games"><i class="fa-solid fa-gamepad"></i> Browser Games</a>
+                        <a href="service.html?s=seo-performance"><i class="fa-solid fa-magnifying-glass-chart"></i> SEO
+                            &amp; Performance</a>
+                        <a href="service.html?s=hosting-deployment"><i class="fa-solid fa-cloud-arrow-up"></i> Hosting
+                            &amp; Deployment</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALL SERVICES -->
+        <section class="section alt" id="services">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Services</span>
+                    <h2 class="section-title">Pick what your <span>business needs</span></h2>
+                    <p class="section-sub">Click any card to see features, process, past work and FAQs for that service.
+                    </p>
+                </div>
+                <div class="sv-grid">
+                    <a href="service.html?s=website-development" class="sv-card reveal" style="--d:0">
+                        <div class="sv-card-inner tilt">
+                            <div class="sv-media">
+                                <img src="images/services/website-development-hero.jpg"
+                                    alt="Website Development by Anirban" loading="lazy" />
+                                <span class="sv-num">01</span>
+                                <span class="sv-icon"><i class="fa-solid fa-laptop-code"></i></span>
+                            </div>
+                            <div class="sv-body">
+                                <h3>Website Development</h3>
+                                <p class="sv-tag">Modern, fast websites that turn visitors into customers.</p>
+                                <p>Modern, responsive business and tourism websites that look great on every device and
+                                    turn visitors into customers.</p>
+                                <ul class="sv-chips">
+                                    <li>Mobile-first</li>
+                                    <li>Until you're happy</li>
+                                    <li>Ongoing support</li>
+                                </ul>
+                                <span class="sv-more">Explore service <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="service.html?s=backend-php-apps" class="sv-card reveal" style="--d:1">
+                        <div class="sv-card-inner tilt">
+                            <div class="sv-media">
+                                <img src="images/services/backend-php-apps-hero.jpg"
+                                    alt="Backend and PHP Apps by Anirban" loading="lazy" />
+                                <span class="sv-num">02</span>
+                                <span class="sv-icon"><i class="fa-solid fa-server"></i></span>
+                            </div>
+                            <div class="sv-body">
+                                <h3>Backend &amp; PHP Apps</h3>
+                                <p class="sv-tag">Custom web apps that run your business behind the scenes.</p>
+                                <p>Custom web applications with secure logins, admin panels, forms and MySQL databases,
+                                    built for your workflow.</p>
+                                <ul class="sv-chips">
+                                    <li>Secure logins</li>
+                                    <li>MySQL powered</li>
+                                    <li>Admin panel</li>
+                                </ul>
+                                <span class="sv-more">Explore service <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="service.html?s=ui-ux-design" class="sv-card reveal" style="--d:2">
+                        <div class="sv-card-inner tilt">
+                            <div class="sv-media">
+                                <img src="images/services/ui-ux-design-hero.jpg" alt="UI / UX Design by Anirban"
+                                    loading="lazy" />
+                                <span class="sv-num">03</span>
+                                <span class="sv-icon"><i class="fa-solid fa-pen-ruler"></i></span>
+                            </div>
+                            <div class="sv-body">
+                                <h3>UI / UX Design</h3>
+                                <p class="sv-tag">Beautiful interfaces that feel effortless to use.</p>
+                                <p>Clean, attractive interfaces with smooth animations and an easy user journey from
+                                    first click to booking.</p>
+                                <ul class="sv-chips">
+                                    <li>Modern &amp; unique</li>
+                                    <li>Easy to use</li>
+                                    <li>Smooth animations</li>
+                                </ul>
+                                <span class="sv-more">Explore service <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="service.html?s=browser-games" class="sv-card reveal" style="--d:0">
+                        <div class="sv-card-inner tilt">
+                            <div class="sv-media">
+                                <img src="images/services/browser-games-hero.jpg" alt="Browser Games by Anirban"
+                                    loading="lazy" />
+                                <span class="sv-num">04</span>
+                                <span class="sv-icon"><i class="fa-solid fa-gamepad"></i></span>
+                            </div>
+                            <div class="sv-body">
+                                <h3>Browser Games</h3>
+                                <p class="sv-tag">Fun, interactive games that run instantly in any browser.</p>
+                                <p>Interactive HTML5 games and animated experiences that run right in the browser, with
+                                    no install needed.</p>
+                                <ul class="sv-chips">
+                                    <li>No install</li>
+                                    <li>Keyboard &amp; touch</li>
+                                    <li>Scores &amp; levels</li>
+                                </ul>
+                                <span class="sv-more">Explore service <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="service.html?s=seo-performance" class="sv-card reveal" style="--d:1">
+                        <div class="sv-card-inner tilt">
+                            <div class="sv-media">
+                                <img src="images/services/seo-performance-hero.jpg" alt="SEO and Performance by Anirban"
+                                    loading="lazy" />
+                                <span class="sv-num">05</span>
+                                <span class="sv-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+                            </div>
+                            <div class="sv-body">
+                                <h3>SEO &amp; Performance</h3>
+                                <p class="sv-tag">Rank higher on Google and load in a blink.</p>
+                                <p>Optimised page speed, meta tags and structure so your site ranks better on Google and
+                                    loads instantly.</p>
+                                <ul class="sv-chips">
+                                    <li>Google-ready</li>
+                                    <li>Faster pages</li>
+                                    <li>Rich previews</li>
+                                </ul>
+                                <span class="sv-more">Explore service <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="service.html?s=hosting-deployment" class="sv-card reveal" style="--d:2">
+                        <div class="sv-card-inner tilt">
+                            <div class="sv-media">
+                                <img src="images/services/hosting-deployment-hero.jpg"
+                                    alt="Hosting and Deployment by Anirban" loading="lazy" />
+                                <span class="sv-num">06</span>
+                                <span class="sv-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                            </div>
+                            <div class="sv-body">
+                                <h3>Hosting &amp; Deployment</h3>
+                                <p class="sv-tag">From domain to live website, handled for you.</p>
+                                <p>Domain setup, hosting, SSL and going live, plus ongoing updates and maintenance after
+                                    launch.</p>
+                                <ul class="sv-chips">
+                                    <li>Setup &amp; DNS</li>
+                                    <li>Free SSL (https)</li>
+                                    <li>Maintenance</li>
+                                </ul>
+                                <span class="sv-more">Explore service <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVERY SERVICE INCLUDES -->
+        <section class="section" id="included">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Included</span>
+                    <h2 class="section-title">Every service <span>comes with</span></h2>
+                </div>
+                <div class="sv-includes">
+                    <div class="sv-inc reveal"><i class="fa-solid fa-mobile-screen-button"></i>
+                        <h4>Mobile-first</h4>
+                        <p>Looks and works perfectly on phones, tablets and laptops.</p>
+                    </div>
+                    <div class="sv-inc reveal"><i class="fa-brands fa-google"></i>
+                        <h4>SEO basics</h4>
+                        <p>Titles, meta tags and structure set up so Google can find you.</p>
+                    </div>
+                    <div class="sv-inc reveal"><i class="fa-brands fa-whatsapp"></i>
+                        <h4>WhatsApp &amp; enquiries</h4>
+                        <p>Contact forms and WhatsApp buttons so customers reach you instantly.</p>
+                    </div>
+                    <div class="sv-inc reveal"><i class="fa-solid fa-headset"></i>
+                        <h4>Support after launch</h4>
+                        <p>Help with updates, fixes and new features once you're live.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <h2>Not sure which service you need?</h2>
+                    <p>Tell me about your business and I'll suggest the right setup, with a clear quote.</p>
+                    <a href="contact.html" class="btn btn-light magnetic"><i class="fa-solid fa-paper-plane"></i> Get a
+                        Free Quote</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="logo">&lt;Anirban<span>/</span>&gt;</a>
+            <div class="footer-status"><span class="pulse"></span> Open to work · <span id="istClock">--:--</span> IST
+            </div>
+            <a href="index.html" class="footer-top">Back to home <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/917259547588" class="wa-float" target="_blank" rel="noopener"
+        aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>Chat with me</span></a>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="script.js" defer></script>
+    <!-- Services page: mouse spotlight on each card -->
+    <script>
+        document.querySelectorAll(".sv-card-inner").forEach(function (card) {
+            var spot = document.createElement("span");
+            spot.className = "sv-spot";
+            card.appendChild(spot);
+            card.addEventListener("mousemove", function (e) {
+                var r = card.getBoundingClientRect();
+                card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+                card.style.setProperty("--my", (e.clientY - r.top) + "px");
+            });
+        });
+    </script>
+</body>
+
+</html>

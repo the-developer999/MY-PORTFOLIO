@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills &amp; Tech Stack | Anirban, Full Stack Developer</title>
+    <meta name="description"
+        content="Anirban's skills and tech stack: HTML, CSS, JavaScript, React, TypeScript, PHP, MySQL, Node.js and Java, and what each one means for your website." />
+    <meta name="theme-color" content="#07090f" />
+    <link rel="canonical" href="https://code-with-anirban.in/skills.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Code with Anirban" />
+    <meta property="og:url" content="https://code-with-anirban.in/skills.html" />
+    <meta property="og:title" content="Skills &amp; Tech Stack | Anirban" />
+    <meta property="og:description"
+        content="The languages, frameworks and tools I use to build fast, secure websites." />
+    <meta property="og:image" content="https://code-with-anirban.in/images/profile.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Favicons (all files live in /images) -->
+    <link rel="icon" href="images/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <!-- fonts & icon sets load without blocking the page -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+        media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" media="print"
+        onload="this.media='all'" />
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+    </noscript>
+    <!-- ===== Skills page only styles ===== -->
+    <style>
+        .skills-hero-inner {
+            max-width: 780px;
+        }
+
+        /* Animated gradient heading */
+        .skills-hero h1 span {
+            background: linear-gradient(90deg, #a78bfa, #22d3ee, #f472b6, #a78bfa);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: skGrad 6s linear infinite;
+        }
+
+        @keyframes skGrad {
+            to {
+                background-position: 300% 0;
+            }
+        }
+
+        /* Stats row */
+        .sk-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 2.2rem;
+        }
+
+        .sk-stat {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+            backdrop-filter: blur(14px);
+        }
+
+        .sk-stat strong {
+            display: block;
+            font-family: "Space Grotesk";
+            font-size: 1.9rem;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sk-stat>span {
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        /* Category cards */
+        .sk-cats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .sk-cat {
+            position: relative;
+            padding: 2rem;
+            border-radius: var(--radius);
+            background: var(--card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+            overflow: hidden;
+            transition: transform .2s, border-color .3s, box-shadow .3s;
+        }
+
+        .sk-cat::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .3s;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 92, 255, .18), transparent 60%);
+        }
+
+        .sk-cat:hover {
+            border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+            box-shadow: 0 20px 50px -20px rgba(124, 92, 255, .45);
+        }
+
+        .sk-cat:hover::before {
+            opacity: 1;
+        }
+
+        .sk-cat-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .sk-cat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            color: #fff;
+            background: var(--grad);
+            flex-shrink: 0;
+            transition: transform .35s;
+        }
+
+        .sk-cat:hover .sk-cat-icon {
+            transform: rotate(-8deg) scale(1.08);
+        }
+
+        .sk-cat h3 {
+            font-size: 1.3rem;
+        }
+
+        .sk-cat>p {
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .sk-list {
+            list-style: none;
+            display: grid;
+            gap: .9rem;
+        }
+
+        .sk-list li {
+            display: grid;
+            grid-template-columns: 34px 1fr;
+            gap: .8rem;
+            align-items: start;
+        }
+
+        .sk-list i {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .sk-list b {
+            display: block;
+            font-size: .98rem;
+        }
+
+        .sk-list span {
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.55;
+        }
+
+        /* Proficiency + tech grid reuse home styles, just spacing */
+        .sk-level-note {
+            color: var(--muted);
+            font-size: .88rem;
+            margin-top: 1.2rem;
+            text-align: center;
+        }
+
+        .tech {
+            transition: transform .3s, border-color .3s;
+        }
+
+        .tech:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+        }
+
+        .tech:hover i {
+            animation: skSpin .6s ease;
+        }
+
+        @keyframes skSpin {
+            50% {
+                transform: scale(1.2) rotate(8deg);
+            }
+        }
+
+        /* How I use them (timeline) */
+        .sk-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            counter-reset: flow;
+        }
+
+        .sk-flow-step {
+            position: relative;
+            padding: 1.6rem 1.4rem;
+            border-radius: var(--radius);
+            background: var(--card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+        }
+
+        .sk-flow-step::before {
+            counter-increment: flow;
+            content: "0" counter(flow);
+            font-family: "JetBrains Mono";
+            font-size: .8rem;
+            color: var(--accent);
+            display: block;
+            margin-bottom: .6rem;
+        }
+
+        .sk-flow-step h4 {
+            margin-bottom: .4rem;
+        }
+
+        .sk-flow-step p {
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .sk-flow-step small {
+            display: block;
+            margin-top: .8rem;
+            font-family: "JetBrains Mono";
+            font-size: .75rem;
+            color: var(--primary);
+        }
+
+        @media (max-width: 960px) {
+            .sk-cats {
+                grid-template-columns: 1fr;
+            }
+
+            .sk-flow {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sk-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sk-flow {
+                grid-template-columns: 1fr;
+            }
+
+            .sk-cat {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .skills-hero h1 span,
+            .tech:hover i {
+                animation: none;
+            }
+
+            .sk-cat,
+            .tech,
+            .sk-cat-icon {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader-logo">&lt;AD /&gt;</div>
+        <div class="loader-bar"><span></span></div>
+    </div>
+
+    <div class="dev-cursor" id="devCursor" aria-hidden="true"><img src="images/dev-cursor.png" alt="" /></div>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="bg-grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo nav-logo" aria-label="Anirban, home">
+            <svg class="nl-mark" viewBox="0 0 240 240" aria-hidden="true">
+                <defs>
+                    <linearGradient id="nlGrad" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="220" y2="230">
+                        <stop offset="0%" stop-color="#a78bfa" />
+                        <stop offset="40%" stop-color="#7c5cff" />
+                        <stop offset="70%" stop-color="#5b8cff" />
+                        <stop offset="100%" stop-color="#22d3ee" />
+                        <animate attributeName="x1" values="20;220;20" dur="8s" repeatCount="indefinite" />
+                        <animate attributeName="x2" values="220;20;220" dur="8s" repeatCount="indefinite" />
+                    </linearGradient>
+                    <radialGradient id="nlGlass" cx="35%" cy="25%" r="85%">
+                        <stop offset="0%" stop-color="#3a2a8f" />
+                        <stop offset="55%" stop-color="#160f3a" />
+                        <stop offset="100%" stop-color="#0a1626" />
+                    </radialGradient>
+                </defs>
+                <polygon class="nl-hex" points="120,12 212,65 212,175 120,228 28,175 28,65" fill="url(#nlGlass)"
+                    stroke="url(#nlGrad)" stroke-width="13" stroke-linejoin="round" />
+                <path d="M58 166 L92 76 L126 166 M73 136 H111" fill="none" stroke="url(#nlGrad)" stroke-width="19"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M156 78 V162 H163 C194 162 202 142 202 120 C202 98 194 78 163 78 Z" fill="none"
+                    stroke="url(#nlGrad)" stroke-width="19" stroke-linejoin="round" />
+                <path class="nl-slash" d="M133 172 L147 68" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" />
+            </svg>
+        </a>
+
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="skills.html" class="active">Skills</a></li>
+                <li><a href="work.html">Work</a></li>
+                <li><a href="why-me.html">Why Me</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i
+                    class="fa-solid fa-moon"></i></button>
+            <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- SKILLS HERO -->
+        <section class="svc-hero skills-hero" id="skills-top">
+            <canvas id="particles"></canvas>
+            <div class="container">
+                <div class="skills-hero-inner reveal">
+                    <div class="breadcrumb"><a href="index.html">Home</a><i
+                            class="fa-solid fa-chevron-right"></i><span>Skills</span></div>
+                    <div class="status-pill"><span class="pulse"></span> Available for freelance</div>
+                    <h1>My skills &amp; <span>tech stack</span></h1>
+                    <p class="svc-tagline">The tools I use, and what each one does for your website</p>
+                    <p class="svc-intro">I design, code and launch full websites on my own. Below is every language,
+                        framework and tool I work with, how confident I am with each, and in plain words why it
+                        matters for your business.</p>
+                    <div class="hero-btns">
+                        <a href="contact.html" class="btn btn-primary magnetic"><i class="fa-solid fa-paper-plane"></i>
+                            Start a Project</a>
+                        <a href="work.html" class="btn btn-outline magnetic"><i class="fa-solid fa-eye"></i>
+                            See My Work</a>
+                    </div>
+                    <div class="sk-stats">
+                        <div class="sk-stat"><strong><span class="counter"
+                                    data-target="12">0</span>+</strong><span>Technologies</span></div>
+                        <div class="sk-stat"><strong><span class="counter" data-target="4">0</span></strong><span>Skill
+                                areas</span></div>
+                        <div class="sk-stat"><strong><span class="counter" data-target="95">0</span>%</strong><span>Top
+                                proficiency</span></div>
+                        <div class="sk-stat"><strong>A–Z</strong><span>Design to launch</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFICIENCY + TECH GRID (same as the Skills section on index.html) -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">01 · Tech Stack</span>
+                    <h2 class="section-title">Tools I <span>work with</span></h2>
+                    <p class="section-sub">Bars show how comfortable I am with each skill. The grid lists every tool I
+                        use day to day.</p>
+                </div>
+                <div class="skills-layout">
+                    <div class="skill-bars reveal">
+                        <div class="skill">
+                            <p>HTML / CSS <span>95%</span></p>
+                            <div class="bar">
+                                <div class="fill" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <p>JavaScript <span>90%</span></p>
+                            <div class="bar">
+                                <div class="fill" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <p>PHP &amp; MySQL <span>85%</span></p>
+                            <div class="bar">
+                                <div class="fill" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <p>React / TypeScript <span>80%</span></p>
+                            <div class="bar">
+                                <div class="fill" data-width="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <p>Java <span>70%</span></p>
+                            <div class="bar">
+                                <div class="fill" data-width="70"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <p>UI / UX Design <span>88%</span></p>
+                            <div class="bar">
+                                <div class="fill" data-width="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tech-grid reveal">
+                        <div class="tech"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+                        <div class="tech"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+                        <div class="tech"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+                        <div class="tech"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span></div>
+                        <div class="tech"><i class="devicon-react-original colored"></i><span>React</span></div>
+                        <div class="tech"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div>
+                        <div class="tech"><i class="devicon-php-plain colored"></i><span>PHP</span></div>
+                        <div class="tech"><i class="devicon-mysql-plain colored"></i><span>MySQL</span></div>
+                        <div class="tech"><i class="devicon-java-plain colored"></i><span>Java</span></div>
+                        <div class="tech"><i class="devicon-tailwindcss-original colored"></i><span>Tailwind</span>
+                        </div>
+                        <div class="tech"><i class="devicon-git-plain colored"></i><span>Git</span></div>
+                        <div class="tech"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+                    </div>
+                </div>
+                <p class="sk-level-note reveal">90%+ means I use it on every project · 80%+ production-ready ·
+                    70%+ solid working knowledge</p>
+            </div>
+        </section>
+
+        <!-- EXPLANATION BY CATEGORY -->
+        <section class="section alt" id="explained">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">02 · Explained</span>
+                    <h2 class="section-title">What each skill <span>means for you</span></h2>
+                    <p class="section-sub">No jargon. Here is what every part of my stack actually does on your
+                        website.</p>
+                </div>
+                <div class="sk-cats">
+                    <article class="sk-cat tilt reveal">
+                        <div class="sk-cat-head">
+                            <div class="sk-cat-icon"><i class="fa-solid fa-display"></i></div>
+                            <h3>Frontend: what visitors see</h3>
+                        </div>
+                        <p>The design, layout and animations people see and touch on any screen.</p>
+                        <ul class="sk-list">
+                            <li><i class="devicon-html5-plain colored"></i>
+                                <div><b>HTML5</b><span>The structure of every
+                                        page, written cleanly so Google can read it.</span></div>
+                            </li>
+                            <li><i class="devicon-css3-plain colored"></i>
+                                <div><b>CSS3 &amp; Tailwind</b><span>Styling,
+                                        layouts and animations that look right on phones, tablets and desktops.</span>
+                                </div>
+                            </li>
+                            <li><i class="devicon-javascript-plain colored"></i>
+                                <div><b>JavaScript</b><span>Makes pages
+                                        interactive: menus, sliders, forms and live effects.</span></div>
+                            </li>
+                            <li><i class="devicon-react-original colored"></i>
+                                <div><b>React &amp; TypeScript</b><span>For
+                                        bigger apps and dashboards that need to stay fast and bug-free as they
+                                        grow.</span></div>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="sk-cat tilt reveal">
+                        <div class="sk-cat-head">
+                            <div class="sk-cat-icon"><i class="fa-solid fa-server"></i></div>
+                            <h3>Backend: what runs behind</h3>
+                        </div>
+                        <p>The logic that handles logins, bookings, payments and enquiries.</p>
+                        <ul class="sk-list">
+                            <li><i class="devicon-php-plain colored"></i>
+                                <div><b>PHP</b><span>Powers contact forms,
+                                        admin panels and booking systems on almost any hosting.</span></div>
+                            </li>
+                            <li><i class="devicon-nodejs-plain colored"></i>
+                                <div><b>Node.js</b><span>Fast APIs and
+                                        real-time features such as live updates and chat.</span></div>
+                            </li>
+                            <li><i class="devicon-java-plain colored"></i>
+                                <div><b>Java</b><span>Strong programming
+                                        foundation for structured, reliable logic.</span></div>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="sk-cat tilt reveal">
+                        <div class="sk-cat-head">
+                            <div class="sk-cat-icon"><i class="fa-solid fa-database"></i></div>
+                            <h3>Database: where data lives</h3>
+                        </div>
+                        <p>Safe storage for your products, customers, bookings and content.</p>
+                        <ul class="sk-list">
+                            <li><i class="devicon-mysql-plain colored"></i>
+                                <div><b>MySQL</b><span>Stores and organises
+                                        your data so it loads quickly and stays secure.</span></div>
+                            </li>
+                            <li><i class="fa-solid fa-shield-halved" style="color:var(--accent)"></i>
+                                <div><b>Secure
+                                        queries</b><span>Protection against common attacks like SQL injection.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="sk-cat tilt reveal">
+                        <div class="sk-cat-head">
+                            <div class="sk-cat-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                            <h3>Design &amp; tools: how I work</h3>
+                        </div>
+                        <p>The workflow that keeps your project organised, backed up and on time.</p>
+                        <ul class="sk-list">
+                            <li><i class="fa-solid fa-pen-ruler" style="color:var(--primary)"></i>
+                                <div><b>UI / UX
+                                        Design</b><span>Layouts planned around what your visitors need, so they
+                                        enquire.</span></div>
+                            </li>
+                            <li><i class="devicon-git-plain colored"></i>
+                                <div><b>Git</b><span>Every change is saved and
+                                        versioned, so nothing is ever lost.</span></div>
+                            </li>
+                            <li><i class="devicon-vscode-plain colored"></i>
+                                <div><b>VS Code</b><span>My daily editor for
+                                        writing clean, well-organised code.</span></div>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW THE SKILLS COME TOGETHER -->
+        <section class="section" id="workflow">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">03 · In Action</span>
+                    <h2 class="section-title">How it all <span>comes together</span></h2>
+                </div>
+                <div class="sk-flow">
+                    <div class="sk-flow-step reveal">
+                        <h4>Design</h4>
+                        <p>Plan pages and layout around your goals.</p><small>UI/UX</small>
+                    </div>
+                    <div class="sk-flow-step reveal">
+                        <h4>Build</h4>
+                        <p>Code a fast, responsive frontend.</p><small>HTML · CSS · JS · React</small>
+                    </div>
+                    <div class="sk-flow-step reveal">
+                        <h4>Connect</h4>
+                        <p>Add forms, logins and a database.</p><small>PHP · Node.js · MySQL</small>
+                    </div>
+                    <div class="sk-flow-step reveal">
+                        <h4>Launch</h4>
+                        <p>Test, deploy and keep it updated.</p><small>Git · Hosting</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <h2>Let's build something great together</h2>
+                    <p>Tell me about your project and I'll reply within 24 hours with ideas and a quote.</p>
+                    <a href="contact.html" class="btn btn-light magnetic"><i class="fa-solid fa-paper-plane"></i> Get a
+                        Free Quote</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="logo">&lt;Anirban<span>/</span>&gt;</a>
+            <div class="footer-status"><span class="pulse"></span> Open to work · <span id="istClock">--:--</span> IST
+            </div>
+            <a href="index.html" class="footer-top">Back to home <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/917259547588" class="wa-float" target="_blank" rel="noopener"
+        aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>Chat with me</span></a>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- mouse-following glow on category cards -->
+    <script>
+        document.querySelectorAll(".sk-cat").forEach(function (card) {
+            card.addEventListener("mousemove", function (e) {
+                var r = card.getBoundingClientRect();
+                card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+                card.style.setProperty("--my", (e.clientY - r.top) + "px");
+            });
+        });
+    </script>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
