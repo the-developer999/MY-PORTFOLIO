@@ -23,7 +23,7 @@ function renderServicePage() {
   const slug = new URLSearchParams(location.search).get("s");
   const s = SERVICES.find((x) => x.slug === slug) || SERVICES[0];
   const others = SERVICES.filter((x) => x.slug !== s.slug);
-  const quote = `index.html?service=${encodeURIComponent(s.formName)}#contact`;
+  const quote = `index.html?service=${encodeURIComponent(s.formName)}contact.html`;
   const name = `${s.title} ${s.accent}`.replace(/&amp;/g, "&");
   document.title = `${name} | Anirban Das, Full Stack Developer`;
   const meta = document.querySelector('meta[name="description"]');
@@ -46,7 +46,7 @@ function renderServicePage() {
     <canvas id="particles"></canvas>
     <div class="container svc-hero-grid">
       <div class="reveal">
-        <div class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="index.html#services">Services</a><i class="fa-solid fa-chevron-right"></i><span>${name}</span></div>
+        <div class="breadcrumb"><a href="/"">Home</a><i class="fa-solid fa-chevron-right"></i><a href="/"services.html">Services</a><i class="fa-solid fa-chevron-right"></i><span>${name}</span></div>
         <div class="svc-icon"><i class="${s.icon}"></i></div>
         <h1>${s.title} <span>${s.accent}</span></h1>
         <p class="svc-tagline">${s.tagline}</p>
@@ -168,7 +168,7 @@ function renderWhyPage() {
   const slug = new URLSearchParams(location.search).get("b");
   const w = WHY.find((x) => x.slug === slug) || WHY[0];
   const others = WHY.filter((x) => x.slug !== w.slug);
-  const quote = "index.html#contact";
+  const quote = "index.htmlcontact.html";
   const name = `${w.title} ${w.accent}`.replace(/&amp;/g, "&");
   document.title = `${name} | Why Hire Anirban Das`;
   const meta = document.querySelector('meta[name="description"]');
@@ -190,7 +190,7 @@ function renderWhyPage() {
     <canvas id="particles"></canvas>
     <div class="container svc-hero-grid">
       <div class="reveal">
-        <div class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="index.html#hire">Why Hire Me</a><i class="fa-solid fa-chevron-right"></i><span>${name}</span></div>
+        <div class="breadcrumb"><a href="/"">Home</a><i class="fa-solid fa-chevron-right"></i><a href="/"#hire">Why Hire Me</a><i class="fa-solid fa-chevron-right"></i><span>${name}</span></div>
         <div class="svc-icon"><i class="${w.icon}"></i></div>
         <h1>${w.title} <span>${w.accent}</span></h1>
         <p class="svc-tagline">${w.tagline}</p>
@@ -883,8 +883,8 @@ function initExtras() {
       skills: () => out(`frontend  → HTML5, CSS3, JavaScript, TypeScript, React, Tailwind\nbackend   → PHP, Node.js, MySQL, REST APIs\ntools     → Git, VS Code, Figma, hosting &amp; deployment`),
       projects: () => out(`<span class="ok">★ Sundarban Riverview</span> (live client site)\n` + projects.map((p) => "  • " + p).join("\n") + `\n<span class="dim">→</span> <a href="work.html">open the Work page</a>`),
       services: () => out(["Website Development", "Backend &amp; PHP Apps", "UI / UX Design", "Browser Games", "SEO &amp; Performance", "Hosting &amp; Deployment"].map((s) => "  ✓ " + s).join("\n")),
-      contact: () => out(`email     → <a href="${$("#emailLink")?.href || "#contact"}">${$("#emailLink")?.textContent || "see contact section"}</a>\nwhatsapp  → <a href="${$(".wa-float")?.href || "#contact"}" target="_blank" rel="noopener">chat with me</a>`),
-      hire: () => { out(`<span class="ok">Great choice!</span> Taking you to the contact form...`); setTimeout(() => $("#contact")?.scrollIntoView({ behavior: "smooth" }), 600); },
+      contact: () => out(`email     → <a href="${$("#emailLink")?.href || "contact.html"}">${$("#emailLink")?.textContent || "see contact section"}</a>\nwhatsapp  → <a href="${$(".wa-float")?.href || "contact.html"}" target="_blank" rel="noopener">chat with me</a>`),
+      hire: () => { out(`<span class="ok">Great choice!</span> Taking you to the contact form...`); setTimeout(() => $("contact.html")?.scrollIntoView({ behavior: "smooth" }), 600); },
       theme: () => { $("#themeToggle")?.click(); out(`theme switched to <span class="hl">${document.body.classList.contains("light") ? "light" : "dark"}</span>`); },
       clear: () => { body.innerHTML = ""; },
       sudo: () => out(`<span class="hl">Nice try.</span> But you can hire me instead: type <b>hire</b>`),
